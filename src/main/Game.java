@@ -1,6 +1,8 @@
 package main;
 
 import javax.swing.*;
+
+import entities.Player;
 import world.Map;
 
 public class Game {
@@ -8,6 +10,9 @@ public class Game {
         // Créer une carte
         Map gameMap = new Map(20, 15);
         gameMap.generateMap();
+        // Initialisation du joueur
+
+
 
         // Créer une fenêtre pour afficher le jeu
         JFrame frame = new JFrame("Gestion de Ressources");

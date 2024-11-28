@@ -38,37 +38,48 @@ public class Map {
     }
 
 
-    // Génération de la carte
-    public void generateMap() {
-        Random rand = new Random();
+   // Génération de la carte
+public void generateMap() {
+    Random rand = new Random();
 
-        // Initialiser les cases vides
-        for (int x = 0; x < width; x++) {
-            for (int y = 0; y < height; y++) {
-                grid[x][y] = new Cell(CellType.EMPTY); // Cases vides par défaut
-            }
-        }
-
-        // Placer la case de démarrage
-        startPosition = new Point(rand.nextInt(width), rand.nextInt(height));
-        grid[startPosition.x][startPosition.y] = new Cell(CellType.START);
-
-        // Placer la case du marché
-        marketPosition = new Point(rand.nextInt(width), height - 1); // Toujours sur le bord
-        grid[marketPosition.x][marketPosition.y] = new Cell(CellType.MARKET);
-
-        // Ajouter des ressources aléatoires
-        int resourceCount = (width * height) / 10; // 10% des cases sont des ressources
-        for (int i = 0; i < resourceCount; i++) {
-            int x, y;
-            do {
-                x = rand.nextInt(width);
-                y = rand.nextInt(height);
-            } while (grid[x][y].getType() != CellType.EMPTY);
-
-            grid[x][y] = new Cell(CellType.RESOURCE);
+    // Initialiser les cases vides
+    for (int x = 0; x < width; x++) {
+        for (int y = 0; y < height; y++) {
+            grid[x][y] = new Cell(CellType.EMPTY); // Cases vides par défaut
         }
     }
+
+    // Placer la case de démarrage
+    startPosition = new Point(rand.nextInt(width), rand.nextInt(height));
+    grid[startPosition.x][startPosition.y] = new Cell(CellType.START);
+
+    // Placer la case du marché
+    marketPosition = new Point(rand.nextInt(width), height - 1); // Toujours sur le bord
+    grid[marketPosition.x][marketPosition.y] = new Cell(CellType.MARKET);
+
+    // Ajouter des ressources aléatoires
+    int resourceCount = (width * height) / 10; // 10% des cases sont des ressources
+    for (int i = 0; i < resourceCount; i++) {
+        int x, y;
+        do {
+            x = rand.nextInt(width);
+            y = rand.nextInt(height);
+        } while (grid[x][y].getType() != CellType.EMPTY);
+
+        grid[x][y] = new Cell(CellType.RESOURCE);
+    }
+
+    // Placer une machine
+    int machineX, machineY;
+    do {
+        machineX = rand.nextInt(width);
+        machineY = rand.nextInt(height);
+    } while (grid[machineX][machineY].getType() != CellType.EMPTY);
+
+    grid[machineX][machineY] = new Cell(CellType.MACHINE);
+    System.out.println("Machine placée à : (" + machineX + ", " + machineY + ")");
+}
+
 
     // Obtenir une case
     public Cell getCell(int x, int y) {

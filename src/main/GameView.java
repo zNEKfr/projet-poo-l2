@@ -4,14 +4,23 @@ import world.Map;
 import world.Cell;
 
 import javax.swing.*;
+
+
+
+
 import java.awt.*;
 
 public class GameView extends JPanel {
     private Map gameMap;
+  
 
     public GameView(Map gameMap) {
         this.gameMap = gameMap;
         this.setPreferredSize(new Dimension(800, 600));
+        this.setBorder(BorderFactory.createEmptyBorder()); // Supprime les bordures
+this.setLayout(null); // Désactive la gestion automatique des composants
+
+
     }
 
     @Override
@@ -27,5 +36,6 @@ public class GameView extends JPanel {
                 }
             }
         }
+         
     }
 }

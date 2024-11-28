@@ -30,7 +30,7 @@ public class Cell {
             case RESOURCE:
                 return ImageLoader.getImage("grasst");
             case MACHINE:
-                return ImageLoader.getImage("");
+                return ImageLoader.getImage("conveyor");
             default:
                 return null;
         }
