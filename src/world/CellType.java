@@ -4,6 +4,10 @@ public enum CellType {
     EMPTY,       // Case vide
     START,       // Point de départ
     MARKET,      // Marché
-    RESOURCE,    // Ressource
-    MACHINE,    // Machine (récolteuse, usine, etc.)
+    RESOURCE,    // Ressource générique
+    MACHINE,     // Machine (récolteuse, usine, etc.)
+    IRON,        // Fer
+    WOOD,        // Bois
+    COAL,        // Charbon
+    FIBER        // Fibres végétales
 }

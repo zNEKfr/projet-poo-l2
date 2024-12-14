@@ -2,16 +2,18 @@ package main;
 
 import javax.swing.*;
 
-import entities.Player;
+import world.Cell;
+import world.CellType;
 import world.Map;
 
 public class Game {
+    
+
     public static void main(String[] args) {
         // Créer une carte
         Map gameMap = new Map(20, 15);
-        gameMap.generateMap();
-        // Initialisation du joueur
-
+        long seed = 12345; // Une graine fixe pour générer toujours la même carte
+        gameMap.generateMap(seed);
 
 
         // Créer une fenêtre pour afficher le jeu
@@ -23,4 +25,7 @@ public class Game {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
     }
+    
+    
+    
 }

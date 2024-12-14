@@ -3,6 +3,12 @@ package world;
 import java.awt.Point;
 import java.util.Random;
 
+import resources.Coal;
+import resources.Fiber;
+import resources.Iron;
+import resources.Resource;
+import resources.Wood;
+
 public class Map {
     private int width;
     private int height;
@@ -39,46 +45,89 @@ public class Map {
 
 
    // Génération de la carte
-public void generateMap() {
-    Random rand = new Random();
+   public void generateMap(long seed) { // Ajout de la graine comme paramètre
+    Random rand = new Random(seed); // Générateur aléatoire initialisé avec une graine
 
-    // Initialiser les cases vides
+    // Étape 1 : Initialiser la carte avec des cases vides (sablet par défaut)
     for (int x = 0; x < width; x++) {
         for (int y = 0; y < height; y++) {
-            grid[x][y] = new Cell(CellType.EMPTY); // Cases vides par défaut
+            grid[x][y] = new Cell(CellType.EMPTY); // Toutes les cases sont initialisées à "sablet"
         }
     }
 
-    // Placer la case de démarrage
-    startPosition = new Point(rand.nextInt(width), rand.nextInt(height));
-    grid[startPosition.x][startPosition.y] = new Cell(CellType.START);
-
-    // Placer la case du marché
-    marketPosition = new Point(rand.nextInt(width), height - 1); // Toujours sur le bord
-    grid[marketPosition.x][marketPosition.y] = new Cell(CellType.MARKET);
-
-    // Ajouter des ressources aléatoires
-    int resourceCount = (width * height) / 10; // 10% des cases sont des ressources
-    for (int i = 0; i < resourceCount; i++) {
+    // Étape 2 : Ajouter des cases de type RESOURCE (grasst) pour 20% de la carte
+    int resourceCells = (width * height) / 5; // 20% de la carte sera des "grasst"
+    for (int i = 0; i < resourceCells; i++) {
         int x, y;
         do {
             x = rand.nextInt(width);
             y = rand.nextInt(height);
-        } while (grid[x][y].getType() != CellType.EMPTY);
+        } while (grid[x][y].getType() != CellType.EMPTY); // Assure que la case est vide (sablet)
 
-        grid[x][y] = new Cell(CellType.RESOURCE);
+        grid[x][y].setType(CellType.RESOURCE); // Change la case en "grasst"
     }
 
-    // Placer une machine
+    // Étape 3 : Placer la case de démarrage (START)
+    int startX, startY;
+    do {
+        startX = rand.nextInt(width);
+        startY = rand.nextInt(height);
+    } while (grid[startX][startY].getType() != CellType.EMPTY); // START doit être placé sur une case "sablet"
+
+    grid[startX][startY] = new Cell(CellType.START); // Le joueur commence ici
+    System.out.println("Point de départ placé à : (" + startX + ", " + startY + ")");
+
+    // Étape 4 : Placer la case du marché (MARKET)
+    int marketX, marketY;
+    do {
+        marketX = rand.nextInt(width);
+        marketY = rand.nextInt(height);
+    } while (grid[marketX][marketY].getType() != CellType.EMPTY); // MARKET doit être placé sur une case "sablet"
+
+    grid[marketX][marketY] = new Cell(CellType.MARKET);
+    System.out.println("Marché placé à : (" + marketX + ", " + marketY + ")");
+
+    // Étape 5 : Ajouter 2 exemplaires de chaque ressource sur la carte
+    Resource[] resources = {
+        new Iron(10, 20), new Iron(10, 20), // 2 Fers
+        new Wood(8, 15), new Wood(8, 15),  // 2 Bois
+        new Coal(5, 10), new Coal(5, 10),  // 2 Charbons
+        new Fiber(12, 25), new Fiber(12, 25) // 2 Fibres
+    };
+
+    for (Resource resource : resources) {
+        int resourceX, resourceY;
+        do {
+            resourceX = rand.nextInt(width);
+            resourceY = rand.nextInt(height);
+        } while (grid[resourceX][resourceY].getType() != CellType.RESOURCE); // Les ressources ne peuvent être placées que sur du "grasst"
+
+        // Associe la ressource à la cellule et change son type en fonction de la ressource
+        if (resource instanceof Iron) {
+            grid[resourceX][resourceY].setType(CellType.IRON);
+        } else if (resource instanceof Wood) {
+            grid[resourceX][resourceY].setType(CellType.WOOD);
+        } else if (resource instanceof Coal) {
+            grid[resourceX][resourceY].setType(CellType.COAL);
+        } else if (resource instanceof Fiber) {
+            grid[resourceX][resourceY].setType(CellType.FIBER);
+        }
+
+        grid[resourceX][resourceY].setResource(resource);
+        System.out.println("Ressource placée : " + resource.getName() + " à (" + resourceX + ", " + resourceY + ")");
+    }
+
+    // Étape 6 : Placer une machine (MACHINE)
     int machineX, machineY;
     do {
         machineX = rand.nextInt(width);
         machineY = rand.nextInt(height);
-    } while (grid[machineX][machineY].getType() != CellType.EMPTY);
+    } while (grid[machineX][machineY].getType() != CellType.RESOURCE); // Les machines ne peuvent être placées que sur du "grasst"
 
-    grid[machineX][machineY] = new Cell(CellType.MACHINE);
+    grid[machineX][machineY] = new Cell(CellType.MACHINE); // Place une machine sur la carte
     System.out.println("Machine placée à : (" + machineX + ", " + machineY + ")");
 }
+
 
 
     // Obtenir une case
