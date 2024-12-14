@@ -1,41 +1,39 @@
 package main;
 
-import world.Map;
-import world.Cell;
-
-import javax.swing.*;
-
-
-
-
 import java.awt.*;
+import javax.swing.*;
+import world.CellType;
+import world.Map;
 
 public class GameView extends JPanel {
     private Map gameMap;
-  
+    private int cellSize = 32;
 
     public GameView(Map gameMap) {
         this.gameMap = gameMap;
-        this.setPreferredSize(new Dimension(800, 600));
-        this.setBorder(BorderFactory.createEmptyBorder()); // Supprime les bordures
-this.setLayout(null); // Désactive la gestion automatique des composants
-
-
+        this.setPreferredSize(new Dimension(gameMap.getWidth() * cellSize, gameMap.getHeight() * cellSize));
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        
-        int cellSize = 32; // Taille de chaque cellule
+
         for (int x = 0; x < gameMap.getWidth(); x++) {
             for (int y = 0; y < gameMap.getHeight(); y++) {
-                Cell cell = gameMap.getCell(x, y);
-                if (cell != null && cell.getImage() != null) {
-                    g.drawImage(cell.getImage(), x * cellSize, y * cellSize, cellSize, cellSize, null);
+                CellType type = gameMap.getCell(x, y).getType();
+                if (type != null) {
+                    switch (type) {
+                        case EMPTY -> g.setColor(Color.LIGHT_GRAY);
+                        case PLAYER -> g.setColor(Color.BLUE);
+                        case RESOURCE -> g.setColor(Color.GREEN);
+                        case MARKET -> g.setColor(Color.ORANGE);
+                        case MACHINE -> g.setColor(Color.RED);
+                    }
+                    g.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+                    g.setColor(Color.BLACK);
+                    g.drawRect(x * cellSize, y * cellSize, cellSize, cellSize);
                 }
             }
         }
-         
     }
 }

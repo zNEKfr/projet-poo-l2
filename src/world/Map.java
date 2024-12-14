@@ -7,7 +7,7 @@ public class Map {
     private int width;
     private int height;
     private Cell[][] grid;
-    private Point startPosition;
+    private Point playerPosition;
     private Point marketPosition;
 
     // Constructeur
@@ -15,6 +15,7 @@ public class Map {
         this.width = width;
         this.height = height;
         this.grid = new Cell[width][height];
+        
     }
     
 
@@ -49,9 +50,7 @@ public void generateMap() {
         }
     }
 
-    // Placer la case de démarrage
-    startPosition = new Point(rand.nextInt(width), rand.nextInt(height));
-    grid[startPosition.x][startPosition.y] = new Cell(CellType.START);
+
 
     // Placer la case du marché
     marketPosition = new Point(rand.nextInt(width), height - 1); // Toujours sur le bord
@@ -68,6 +67,9 @@ public void generateMap() {
 
         grid[x][y] = new Cell(CellType.RESOURCE);
     }
+
+    playerPosition = new Point(rand.nextInt(width), rand.nextInt(height));
+        grid[playerPosition.x][playerPosition.y] = new Cell(CellType.PLAYER);
 
     // Placer une machine
     int machineX, machineY;
@@ -96,8 +98,14 @@ public void generateMap() {
     }
 
     // Obtenir la position de départ
+    public Point getPositionPlayer() {
+        return this.playerPosition;
+    }
     public Point getStartPosition() {
-        return startPosition;
+        return this.playerPosition;
+    }
+    public void setStartPosition(Point newPosition) {
+        this.playerPosition = newPosition;
     }
 
     // Obtenir la position du marché

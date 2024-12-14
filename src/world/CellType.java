@@ -1,9 +1,9 @@
 package world;
 
 public enum CellType {
-    EMPTY,       // Case vide
-    START,       // Point de départ
-    MARKET,      // Marché
-    RESOURCE,    // Ressource
-    MACHINE,    // Machine (récolteuse, usine, etc.)
+    EMPTY,      // Case vide
+    PLAYER,     // Position du joueur
+    RESOURCE,   // Ressource à collecter
+    MARKET,     // Emplacement du marché
+    MACHINE     // Emplacement de la machine
 }

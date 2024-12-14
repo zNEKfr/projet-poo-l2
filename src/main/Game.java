@@ -1,24 +1,23 @@
 package main;
 
 import javax.swing.*;
-
-import entities.Player;
 import world.Map;
 
 public class Game {
     public static void main(String[] args) {
-        // Créer une carte
+        // Créer le modèle
         Map gameMap = new Map(20, 15);
         gameMap.generateMap();
-        // Initialisation du joueur
 
+        // Créer la vue
+        GameView gameView = new GameView(gameMap);
 
+        // Créer le contrôleur
+        new GameController(gameMap, gameView);
 
-        // Créer une fenêtre pour afficher le jeu
+        // Créer la fenêtre
         JFrame frame = new JFrame("Gestion de Ressources");
-        GameView view = new GameView(gameMap);
-
-        frame.add(view);
+        frame.add(gameView);
         frame.pack();
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
