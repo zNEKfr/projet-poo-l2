@@ -47,6 +47,8 @@ public void generateMap() {
     for (int x = 0; x < width; x++) {
         for (int y = 0; y < height; y++) {
             grid[x][y] = new Cell(CellType.EMPTY); // Cases vides par défaut
+            
+
         }
     }
 
@@ -79,7 +81,6 @@ public void generateMap() {
     } while (grid[machineX][machineY].getType() != CellType.EMPTY);
 
     grid[machineX][machineY] = new Cell(CellType.MACHINE);
-    System.out.println("Machine placée à : (" + machineX + ", " + machineY + ")");
 }
 
 
@@ -90,11 +91,12 @@ public void generateMap() {
         }
         return null; // Hors de la carte
     }
+    
 
     // Vérifier l'accessibilité
     public boolean isAccessible(int x, int y) {
         Cell cell = getCell(x, y);
-        return cell != null && cell.getType() == CellType.EMPTY;
+        return cell.getType() == CellType.EMPTY;
     }
 
     // Obtenir la position de départ

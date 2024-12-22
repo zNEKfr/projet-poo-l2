@@ -6,6 +6,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.Timer;
 import world.AlgoDéplacement;
 import world.CellType;
 import world.Map;
@@ -24,16 +25,18 @@ public class GameController {
         gameView.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
+                
                 handleKeyPress(e.getKeyCode());
+                AlgoDéplacement.init(gameMap);
             }
         });
 
         gameView.addMouseListener(new MouseAdapter(){
             @Override
-            public void mouseEntered(MouseEvent e) {
+            
+            public void mouseClicked(MouseEvent e) {
                 mouseMove(e.getXOnScreen(),e.getYOnScreen());
-                System.out.println("La souris est entrée sur le bouton !"+getxCell(e.getXOnScreen()));
-                System.out.println("La souris est entrée sur le bouton !"+getyCell(e.getYOnScreen()));
+                AlgoDéplacement.init(gameMap);
 
             }
         }
@@ -45,16 +48,16 @@ public class GameController {
     private int getxCell(int x){
         int k=0;
         while((x>32*k)){k++;}
-        return k-2;
+        return k-1;
     }
     private int getyCell(int y){
         int k=0;
         while((y>32*k)){ k++;}
-        return k-2;
+        return k-3;
         
     }
 
-    private void mouseMove(int x, int y){
+    private void  mouseMove(int x, int y){
         
         int curentX=gameMap.getPositionPlayer().x;
         int curentY=gameMap.getPositionPlayer().y;
@@ -63,27 +66,45 @@ public class GameController {
         int newY=getyCell(y);
     
         List<int[]> chemin;
-        
-        System.out.println("aaaaa");
+        System.out.println("La souris est entrée sur le bouton !"+curentX);
+        System.out.println("La souris est entrée sur le bouton !"+curentY);
+        System.out.println("La souris est entrée sur le bouton !"+newX);
+        System.out.println("La souris est entrée sur le bouton !"+newY);
         if(gameMap.isAccessible(newX,newY)){
         System.out.println("letsgoooo");
         chemin=(ArrayList<int[]>) AlgoDéplacement.getChemin(gameMap,curentX,curentY,newX,newY);
-        for (int[] position : chemin) {
-            gameMap.getCell(curentX, curentY).setType(CellType.EMPTY);
-            curentX=position[0];
-            curentY=position[1];
-            System.out.print(curentX+"    "+"   "+curentY);
-            gameMap.getCell(curentX, curentY).setType(CellType.PLAYER);
-            gameMap.setStartPosition(new java.awt.Point(curentX, curentY));
-            gameView.repaint(); 
-            try {
-                
-                Thread.sleep(800); // Attendre 1000 millisecondes (1 seconde)
-            } catch (InterruptedException e) {
-                e.printStackTrace(); // En cas d'interruption
-            }}
+        animerDeplacement(chemin);
         }
     }
+
+    private void animerDeplacement(List<int[]> chemin) {
+        int[] currentIndex = {0}; // Indice de la position actuelle dans le chemin
+    
+        // Utiliser un Timer pour gérer les déplacements à intervalles réguliers
+        Timer timer = new Timer(300, e -> {
+            if (currentIndex[0] < chemin.size()) {
+                int[] position = chemin.get(currentIndex[0]);
+    
+                // Mettre à jour la position du joueur
+                int curentX = position[0];
+                int curentY = position[1];
+    
+                gameMap.getCell(gameMap.getPositionPlayer().x, gameMap.getPositionPlayer().y).setType(CellType.EMPTY);
+                gameMap.getCell(curentX, curentY).setType(CellType.PLAYER);
+                gameMap.setStartPosition(new java.awt.Point(curentX, curentY));
+                gameView.repaint();
+    
+                // Passer à la prochaine position
+                currentIndex[0]++;
+            } else {
+                ((Timer) e.getSource()).stop(); // Arrêter le timer une fois terminé
+                System.out.println("Animation terminée.");
+            }
+        });
+    
+        timer.start(); // Démarrer l'animation
+    }
+
 
     private void handleKeyPress(int keyCode) {
         int playerX = (int) gameMap.getStartPosition().getX();
