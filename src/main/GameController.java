@@ -66,12 +66,8 @@ public class GameController {
         int newY=getyCell(y);
     
         List<int[]> chemin;
-        System.out.println("La souris est entrée sur le bouton !"+curentX);
-        System.out.println("La souris est entrée sur le bouton !"+curentY);
-        System.out.println("La souris est entrée sur le bouton !"+newX);
-        System.out.println("La souris est entrée sur le bouton !"+newY);
+        
         if(gameMap.isAccessible(newX,newY)){
-        System.out.println("letsgoooo");
         chemin=(ArrayList<int[]>) AlgoDéplacement.getChemin(gameMap,curentX,curentY,newX,newY);
         animerDeplacement(chemin);
         }
@@ -98,7 +94,6 @@ public class GameController {
                 currentIndex[0]++;
             } else {
                 ((Timer) e.getSource()).stop(); // Arrêter le timer une fois terminé
-                System.out.println("Animation terminée.");
             }
         });
     

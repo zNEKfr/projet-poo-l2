@@ -52,6 +52,7 @@ public class Map {
     for (int x = 0; x < width; x++) {
         for (int y = 0; y < height; y++) {
             grid[x][y] = new Cell(CellType.EMPTY); // Toutes les cases sont initialisées à "sablet"
+            
         }
     }
 
@@ -78,19 +79,43 @@ public class Map {
     } while (grid[startX][startY].getType() != CellType.EMPTY); // START doit être placé sur une case "sablet"
 
     grid[startX][startY] = new Cell(CellType.PLAYER); // Le joueur commence ici
-    System.out.println("Point de départ placé à : (" + startX + ", " + startY + ")");
+    grid[startX][startY].getType().create("kenz");
+    System.out.println("Création du joueur, et position initiale" + startX + ", " + startY + ")");
 
     // Étape 4 : Placer la case du marché (MARKET)
     int marketX, marketY;
     do {
+        Random random = new Random();
+        int[] numbers = {0, 1};
+        int randomIndex1 = random.nextInt(numbers.length);
+        int randomIndex2 = random.nextInt(numbers.length);
+
+        int randomNumber1 = numbers[randomIndex1];
+        int randomNumber2=numbers[randomIndex2];
+
+        if(randomNumber1==0&&randomNumber2==0){
+            marketX = 0;
+            marketY = rand.nextInt(height);
+        }
+        else if(randomNumber1==1&&randomNumber2==0){
+            marketX = width-1;
+            marketY = rand.nextInt(height);
+        }
+        else if(randomNumber1==0&&randomNumber2==1){
+            marketY=0;
+            marketX = rand.nextInt(width);
+        }
+        else {
         marketX = rand.nextInt(width);
-        marketY = rand.nextInt(height);
+        marketY = height-1;}
+
     } while (grid[marketX][marketY].getType() != CellType.EMPTY); // MARKET doit être placé sur une case "sablet"
 
     grid[marketX][marketY] = new Cell(CellType.MARKET);
+    
+    
     System.out.println("Marché placé à : (" + marketX + ", " + marketY + ")");
 
-    // Étape 5 : Ajouter 2 exemplaires de chaque ressource sur la carte
     Resource[] resources = {
         new Iron(10, 20), new Iron(10, 20), // 2 Fers
         new Wood(8, 15), new Wood(8, 15),  // 2 Bois
@@ -108,17 +133,24 @@ public class Map {
         // Associe la ressource à la cellule et change son type en fonction de la ressource
         if (resource instanceof Iron) {
             grid[resourceX][resourceY].setType(CellType.IRON);
+            grid[resourceX][resourceY].getType().create(10, 20);
+
         } else if (resource instanceof Wood) {
             grid[resourceX][resourceY].setType(CellType.WOOD);
+            grid[resourceX][resourceY].getType().create(10, 20);
+
         } else if (resource instanceof Coal) {
             grid[resourceX][resourceY].setType(CellType.COAL);
+            grid[resourceX][resourceY].getType().create(10, 20);
+
         } else if (resource instanceof Fiber) {
             grid[resourceX][resourceY].setType(CellType.FIBER);
+            grid[resourceX][resourceY].getType().create(10, 20);
         }
 
-        grid[resourceX][resourceY].setResource(resource);
-        System.out.println("Ressource placée : " + resource.getName() + " à (" + resourceX + ", " + resourceY + ")");
+        System.out.println("Ressource placée : " + resource.getClass().getSimpleName() + " à (" + resourceX + ", " + resourceY + ")");
     }
+
 
     // Étape 6 : Placer une machine (MACHINE)
 
@@ -130,6 +162,7 @@ public class Map {
 
 
     grid[machineX][machineY] = new Cell(CellType.MACHINE);
+    grid[machineX][machineY].getType().create(10, 20);
 
 }
 
