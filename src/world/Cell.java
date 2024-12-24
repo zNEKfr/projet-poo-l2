@@ -1,9 +1,9 @@
 package world;
 
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import main.utils.ImageLoader;
 import resources.Resource;
-import java.awt.image.BufferedImage;
-import java.awt.*;
 
 public class Cell {
     private CellType type;
@@ -29,9 +29,9 @@ public class Cell {
         
         switch (type) {
             case EMPTY:
-                return ImageLoader.getImage("sablet"); // Image de sable
-            case START:
-                return ImageLoader.getImage("start"); // Image du point de départ
+                return ImageLoader.getImage("sablet");
+            case PLAYER:
+                return ImageLoader.getImage("Player");
             case MARKET:
                 return ImageLoader.getImage("market"); // Image du marché
             case RESOURCE:
@@ -81,4 +81,3 @@ public class Cell {
         return resource != null && !resource.isDepleted();
     }
 }
-

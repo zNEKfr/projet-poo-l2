@@ -1,26 +1,24 @@
 package main;
 
-import world.Map;
-import world.Cell;
-
-import javax.swing.*;
-
-
-
-
 import java.awt.*;
+import javax.swing.*;
+import main.utils.ImageLoader;
+import world.Cell;
+import world.Map;
 
 public class GameView extends JPanel {
     private Map gameMap;
-  
+    private int cellSize = 32;
+    Image grass= ImageLoader.getImage("grasst");
+    Image conveyor= ImageLoader.getImage("conveyor");
+    Image market= ImageLoader.getImage("market");
+    Image Player= ImageLoader.getImage("Player");
+    Image sablet= ImageLoader.getImage("sablet");
+    Image steel= ImageLoader.getImage("steel");
 
     public GameView(Map gameMap) {
         this.gameMap = gameMap;
-        this.setPreferredSize(new Dimension(800, 600));
-        this.setBorder(BorderFactory.createEmptyBorder()); // Supprime les bordures
-this.setLayout(null); // Désactive la gestion automatique des composants
-
-
+        this.setPreferredSize(new Dimension(gameMap.getWidth() * cellSize, gameMap.getHeight() * cellSize));
     }
 
     @Override
@@ -36,6 +34,6 @@ this.setLayout(null); // Désactive la gestion automatique des composants
                 }
             }
         }
-         
     }
+
 }

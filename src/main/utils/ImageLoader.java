@@ -1,9 +1,9 @@
 package main.utils;
 
-import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.*;
 
 public class ImageLoader {
     private static final Map<String, Image> imageCache = new HashMap<>();

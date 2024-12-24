@@ -1,8 +1,9 @@
 package world;
 
 public enum CellType {
+
     EMPTY,       // Case vide
-    START,       // Point de départ
+    PLAYER,       // Point de départ
     MARKET,      // Marché
     RESOURCE,    // Ressource générique
     MACHINE,     // Machine (récolteuse, usine, etc.)

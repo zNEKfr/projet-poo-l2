@@ -2,7 +2,6 @@ package world;
 
 import java.awt.Point;
 import java.util.Random;
-
 import resources.Coal;
 import resources.Fiber;
 import resources.Iron;
@@ -13,7 +12,7 @@ public class Map {
     private int width;
     private int height;
     private Cell[][] grid;
-    private Point startPosition;
+    private Point playerPosition;
     private Point marketPosition;
 
     // Constructeur
@@ -21,6 +20,7 @@ public class Map {
         this.width = width;
         this.height = height;
         this.grid = new Cell[width][height];
+        
     }
     
 
@@ -67,14 +67,17 @@ public class Map {
         grid[x][y].setType(CellType.RESOURCE); // Change la case en "grasst"
     }
 
+
     // Étape 3 : Placer la case de démarrage (START)
     int startX, startY;
     do {
+        
         startX = rand.nextInt(width);
         startY = rand.nextInt(height);
+        setStartPosition(new Point(startX,startY));
     } while (grid[startX][startY].getType() != CellType.EMPTY); // START doit être placé sur une case "sablet"
 
-    grid[startX][startY] = new Cell(CellType.START); // Le joueur commence ici
+    grid[startX][startY] = new Cell(CellType.PLAYER); // Le joueur commence ici
     System.out.println("Point de départ placé à : (" + startX + ", " + startY + ")");
 
     // Étape 4 : Placer la case du marché (MARKET)
@@ -118,14 +121,16 @@ public class Map {
     }
 
     // Étape 6 : Placer une machine (MACHINE)
+
     int machineX, machineY;
     do {
         machineX = rand.nextInt(width);
         machineY = rand.nextInt(height);
     } while (grid[machineX][machineY].getType() != CellType.RESOURCE); // Les machines ne peuvent être placées que sur du "grasst"
 
-    grid[machineX][machineY] = new Cell(CellType.MACHINE); // Place une machine sur la carte
-    System.out.println("Machine placée à : (" + machineX + ", " + machineY + ")");
+
+    grid[machineX][machineY] = new Cell(CellType.MACHINE);
+
 }
 
 
@@ -137,16 +142,23 @@ public class Map {
         }
         return null; // Hors de la carte
     }
+    
 
     // Vérifier l'accessibilité
     public boolean isAccessible(int x, int y) {
         Cell cell = getCell(x, y);
-        return cell != null && cell.getType() == CellType.EMPTY;
+        return cell.getType() == CellType.EMPTY;
     }
 
     // Obtenir la position de départ
+    public Point getPositionPlayer() {
+        return this.playerPosition;
+    }
     public Point getStartPosition() {
-        return startPosition;
+        return this.playerPosition;
+    }
+    public void setStartPosition(Point newPosition) {
+        this.playerPosition = newPosition;
     }
 
     // Obtenir la position du marché
