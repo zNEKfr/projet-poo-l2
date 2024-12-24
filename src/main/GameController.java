@@ -35,7 +35,7 @@ public class GameController {
             @Override
             
             public void mouseClicked(MouseEvent e) {
-                mouseMove(e.getXOnScreen(),e.getYOnScreen());
+                mouseMove(e.getX(),e.getY());
                 AlgoDéplacement.init(gameMap);
 
             }
@@ -53,7 +53,7 @@ public class GameController {
     private int getyCell(int y){
         int k=0;
         while((y>32*k)){ k++;}
-        return k-3;
+        return k-1;
         
     }
 
