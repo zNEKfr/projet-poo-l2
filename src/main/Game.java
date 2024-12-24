@@ -1,12 +1,6 @@
 package main;
 
 import javax.swing.*;
-<<<<<<< src/main/Game.java
-=======
-
-import world.Cell;
-import world.CellType;
->>>>>>> src/main/Game.java
 import world.Map;
 
 public class Game {

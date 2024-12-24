@@ -1,10 +1,9 @@
 package world;
 
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import main.utils.ImageLoader;
 import resources.Resource;
-import java.awt.image.BufferedImage;
-import java.awt.*;
-import main.utils.ImageLoader;
 
 public class Cell {
     private CellType type;

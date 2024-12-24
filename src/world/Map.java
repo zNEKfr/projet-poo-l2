@@ -2,7 +2,6 @@ package world;
 
 import java.awt.Point;
 import java.util.Random;
-
 import resources.Coal;
 import resources.Fiber;
 import resources.Iron;
@@ -59,7 +58,6 @@ public class Map {
     // Étape 2 : Ajouter des cases de type RESOURCE (grasst) pour 20% de la carte
     int resourceCells = (width * height) / 5; // 20% de la carte sera des "grasst"
     for (int i = 0; i < resourceCells; i++) {
->>>>>>> src/world/Map.java
         int x, y;
         do {
             x = rand.nextInt(width);
@@ -73,8 +71,10 @@ public class Map {
     // Étape 3 : Placer la case de démarrage (START)
     int startX, startY;
     do {
+        
         startX = rand.nextInt(width);
         startY = rand.nextInt(height);
+        setStartPosition(new Point(startX,startY));
     } while (grid[startX][startY].getType() != CellType.EMPTY); // START doit être placé sur une case "sablet"
 
     grid[startX][startY] = new Cell(CellType.PLAYER); // Le joueur commence ici
