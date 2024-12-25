@@ -1,9 +1,19 @@
 package resources;
 
 public class Wood extends Resource {
+    int quantity;
+    int maxQuantity;
+    private boolean regenerating = false; 
+    int timeRegeneration;
+
     public Wood(int quantity, int maxQuantity) {
         super("Wood", quantity, maxQuantity,2000);
+        this.quantity=quantity;
+        this.maxQuantity=maxQuantity;
+        timeRegeneration=2000;
     }
+
+    
 
     
 }

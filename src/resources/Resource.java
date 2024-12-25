@@ -1,7 +1,7 @@
 package resources;
 
 public abstract class Resource {
-    private String name;       // Nom de la ressource
+    public String name;       // Nom de la ressource
     private int quantity;      // Quantité disponible
     private int maxQuantity;   // Quantité maximale (capacité totale)
     private int timeRegeneration;
@@ -40,6 +40,19 @@ public abstract class Resource {
         return quantity <= 0;
     }
 
+    
+
+    public void giveRessource(){
+        if(!isDepleted()){
+            System.out.println("   voici la quantité"+this.quantity);
+            this.quantity=0;
+        }
+        else{
+            System.out.println("La quantité n'est pas encore disponible"+this.quantity);
+        }
+    }
+
+
     public void regenerate() {
         if (quantity < maxQuantity && !regenerating) { // Si la ressource n'a pas atteint la limite et qu'elle n'est pas en régénération
             regenerating = true; // Indique que la régénération a commencé
@@ -56,16 +69,6 @@ public abstract class Resource {
                 }
                 regenerating = false; // Une fois la quantité maximale atteinte, on arrête la régénération
             }).start();
-        }
-    }
-
-    public void giveRessource(){
-        if(!isDepleted()){
-            System.out.println(this.quantity);
-            this.quantity=0;
-        }
-        else{
-            System.out.println("La quantité n'est pas encore disponible"+this.quantity);
         }
     }
 }

@@ -5,12 +5,12 @@ public class Coal extends Resource {
         super("Coal", quantity, maxQuantity,30);
     }
 
-    @Override
+    /*@Override
     public void regenerate() {
         // Régénération spécifique au charbon (par exemple, modérée)
         if (getQuantity() < getMaxQuantity()) {
             super.harvest(-1); // Ajoute 1 au stock
             System.out.println("Le charbon a été régénéré.");
         }
-    }
+    }*/
 }
