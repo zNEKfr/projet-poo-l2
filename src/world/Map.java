@@ -198,4 +198,9 @@ public class Map {
     public Point getMarketPosition() {
         return marketPosition;
     }
+    public boolean accesRessource(int x, int y){
+        boolean temp;
+        System.out.print(x+"explique"+y);
+        return (Math.abs((playerPosition.x-x))<=1&&Math.abs((playerPosition.y-y))<=1);
+    }
 }

@@ -34,6 +34,10 @@ public class Player {
         }
     }
 
+    public void ActionResource(){
+        upXp(30);
+    }
+
    
 
      

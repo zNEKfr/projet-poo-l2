@@ -7,6 +7,7 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.Timer;
+import resources.Resource;
 import world.AlgoDéplacement;
 import world.CellType;
 import world.Map;
@@ -37,6 +38,7 @@ public class GameController {
             public void mouseClicked(MouseEvent e) {
                 mouseMove(e.getX(),e.getY());
                 AlgoDéplacement.init(gameMap);
+                CollectRessource(e.getX(),e.getY());
 
             }
         }
@@ -56,7 +58,7 @@ public class GameController {
         return k-1;
         
     }
-
+    //Souris listener
     private void  mouseMove(int x, int y){
         
         int curentX=gameMap.getPositionPlayer().x;
@@ -100,7 +102,19 @@ public class GameController {
         timer.start(); // Démarrer l'animation
     }
 
+    private void CollectRessource(int x, int y){
+        boolean accesToRessource=gameMap.accesRessource(getxCell(x), getyCell(y))&&gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.WOOD;
+        if(accesToRessource){
+        
+            Resource a= (Resource)gameMap.getCell(getxCell(x), getyCell(y)).getType().getContent();
+            a.giveRessource();
+            
+        }
+    }
 
+
+
+    //Key Board listener
     private void handleKeyPress(int keyCode) {
         int playerX = (int) gameMap.getStartPosition().getX();
         int playerY = (int) gameMap.getStartPosition().getY();

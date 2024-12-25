@@ -3,7 +3,9 @@ package main;
 import java.awt.*;
 import javax.swing.*;
 import main.utils.ImageLoader;
+import resources.*;
 import world.Cell;
+import world.CellType;
 import world.Map;
 
 public class GameView extends JPanel {
@@ -32,8 +34,22 @@ public class GameView extends JPanel {
                 if (cell != null && cell.getImage() != null) {
                     g.drawImage(cell.getImage(), x * cellSize, y * cellSize, cellSize, cellSize, null);
                 }
+                if (cell.getType() == CellType.WOOD) {
+                
+                    Resource content = (Resource)cell.getType().getContent();
+                    if (content instanceof Resource) {
+                            Resource resource = (Resource) content;
+                            resource.regenerate();
+                            String qtt=String.valueOf(resource.getQuantity());
+                            g.setColor(Color.BLACK); // Couleur du texte
+                        g.drawString(qtt, x * cellSize + 5, y * cellSize + 15);
+
+                    } 
+                 }
+                
             }
         }
+        repaint();
     }
 
 }

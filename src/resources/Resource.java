@@ -4,12 +4,15 @@ public abstract class Resource {
     private String name;       // Nom de la ressource
     private int quantity;      // Quantité disponible
     private int maxQuantity;   // Quantité maximale (capacité totale)
+    private int timeRegeneration;
+    private boolean regenerating = false; 
     
 
-    public Resource(String name, int quantity, int maxQuantity) {
+    public  Resource(String name, int quantity, int maxQuantity,int timeReg) {
         this.name = name;
         this.quantity = quantity;
         this.maxQuantity = maxQuantity;
+        this.timeRegeneration=timeReg;
     }
 
     public String getName() {
@@ -38,9 +41,31 @@ public abstract class Resource {
     }
 
     public void regenerate() {
-        if (quantity < maxQuantity) {
-            quantity++; // Régénération progressive
-            System.out.println(name + " régénéré. Nouvelle quantité : " + quantity);
+        if (quantity < maxQuantity && !regenerating) { // Si la ressource n'a pas atteint la limite et qu'elle n'est pas en régénération
+            regenerating = true; // Indique que la régénération a commencé
+            new Thread(() -> { // Utilisation d'un thread pour régénérer la ressource en arrière-plan
+                while (quantity < maxQuantity) {
+                    try {
+                        quantity++; // Augmenter la quantité
+                        System.out.println(name + " régénéré. Nouvelle quantité : " + quantity);
+                        Thread.sleep(timeRegeneration); // Délai entre chaque régénération (1 seconde)
+    
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+                regenerating = false; // Une fois la quantité maximale atteinte, on arrête la régénération
+            }).start();
+        }
+    }
+
+    public void giveRessource(){
+        if(!isDepleted()){
+            System.out.println(this.quantity);
+            this.quantity=0;
+        }
+        else{
+            System.out.println("La quantité n'est pas encore disponible"+this.quantity);
         }
     }
 }

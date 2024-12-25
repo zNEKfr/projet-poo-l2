@@ -2,7 +2,7 @@ package resources;
 
 public class Fiber extends Resource {
     public Fiber(int quantity, int maxQuantity) {
-        super("Fiber", quantity, maxQuantity);
+        super("Fiber", quantity, maxQuantity,200);
     }
 
     @Override
