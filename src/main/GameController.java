@@ -105,8 +105,9 @@ public class GameController {
     private void CollectRessource(int x, int y){
         boolean accesToRessource=gameMap.accesRessource(getxCell(x), getyCell(y))&&((gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.WOOD)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.FIBER)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.IRON)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.COAL));
         if(accesToRessource){
-            gameView.displayMessage("Vous avez pris 5 unités de bois !");
+            
             Resource resource= (Resource)gameMap.getCell(getxCell(x), getyCell(y)).getType().getContent();
+            gameView.displayMessage("Vous avez pris "+resource.getQuantity()+ " unité de "+resource.getName());
             resource.giveRessource();
             
         }
