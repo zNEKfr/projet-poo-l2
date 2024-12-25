@@ -54,5 +54,9 @@ public enum CellType {
         return this.content;
     }
 
+    public boolean isResource() {
+        return this == WOOD || this == COAL || this == IRON || this == FIBER;
+    }
+
     
 }

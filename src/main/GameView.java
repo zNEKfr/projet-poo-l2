@@ -34,58 +34,37 @@ public class GameView extends JPanel {
                 if (cell != null && cell.getImage() != null) {
                     g.drawImage(cell.getImage(), x * cellSize, y * cellSize, cellSize, cellSize, null);
                 }
-                if (cell.getType() == CellType.WOOD) {
                 
-                    Resource content = (Resource)cell.getType().getContent();
-                    if (content instanceof Wood) {
-                            Wood resource = (Wood) content;
-                            resource.regenerate();
-                            String qtt=String.valueOf(resource.getQuantity());
-                            g.setColor(Color.BLACK); // Couleur du texte
-                            g.drawString(qtt, x * cellSize + 5, y * cellSize + 15);
-
-                    } 
-                 }
-                 if (cell.getType() == CellType.COAL) {
-                
-                    Resource content = (Resource)cell.getType().getContent();
-                    if (content instanceof Coal) {
-                            Coal resource = (Coal) content;
-                            resource.regenerate();
-                            String qtt=String.valueOf(resource.getQuantity());
-                            g.setColor(Color.BLACK); // Couleur du texte
-                            g.drawString(qtt, x * cellSize + 5, y * cellSize + 15);
-
-                    } 
-                 }
-                 if (cell.getType() == CellType.IRON) {
-                
-                    Resource content = (Resource)cell.getType().getContent();
-                    if (content instanceof Iron) {
-                            Iron resource = (Iron) content;
-                            resource.regenerate();
-                            String qtt=String.valueOf(resource.getQuantity());
-                            g.setColor(Color.BLACK); // Couleur du texte
-                            g.drawString(qtt, x * cellSize + 5, y * cellSize + 15);
-
-                    } 
-                 }
-                 if (cell.getType() == CellType.FIBER) {
-                
-                    Resource content = (Resource)cell.getType().getContent();
-                    if (content instanceof Fiber) {
-                            Fiber resource = (Fiber) content;
-                            resource.regenerate();
-                            String qtt=String.valueOf(resource.getQuantity());
-                            g.setColor(Color.BLACK); // Couleur du texte
-                            g.drawString(qtt, x * cellSize + 5, y * cellSize + 15);
-
-                    } 
-                 }
+                if (cell.getType().isResource()) { // Une méthode pour vérifier si c'est une ressource
+                    Resource resource = (Resource) cell.getType().getContent();
+                    resource.regenerate(); // Appel à la régénérationssswwssswxsw'""
+                    // Récupérer la quantité et l'afficher
+                    String qtt = String.valueOf(resource.getQuantity());
+                    g.setColor(Color.RED); // Différence de couleur pour Fiber
+                    g.drawString(qtt, x * cellSize + 5, y * cellSize + 15);
+}
                 
             }
         }
+
+        
         repaint();
+    }
+
+    
+
+    public void OpperationRessource(Cell cellResources){
+        if(cellResources.getType()==CellType.RESOURCE){
+            switch(cellResources.getType()){
+                case CellType.WOOD:
+            }
+
+            
+
+
+        
+        }
+                
     }
 
 }
