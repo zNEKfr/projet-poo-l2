@@ -3,14 +3,14 @@ package world;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import main.utils.ImageLoader;
-import resources.Resource;
 
 public class Cell {
     private CellType type;
-    private Resource resource;
+    private Object content;
 
     public Cell(CellType type) {
         this.type = type;
+        
     }
 
     public CellType getType() {
@@ -69,15 +69,9 @@ public class Cell {
     }
     
     
-     public Resource getResource() {
-        return resource;
-    }
+    
 
-    public void setResource(Resource resource) {
-        this.resource = resource;
-    }
+  
 
-    public boolean hasResource() {
-        return resource != null && !resource.isDepleted();
-    }
+   
 }

@@ -20,18 +20,18 @@ public class  AlgoDéplacement {
                     a[i][j]=2;
                      }
                 else{a[i][j]=1;}
-                System.out.print("("+i+(",")+j+")"+a[i][j]+"   ");
+                //System.out.print("("+i+(",")+j+")"+a[i][j]+"   ");
                 
             } 
-            System.out.println();
+            //System.out.println();
         }
 
+        /*System.out.println();
         System.out.println();
         System.out.println();
         System.out.println();
         System.out.println();
-        System.out.println();
-        System.out.println();
+        System.out.println();*/
 
 
     }

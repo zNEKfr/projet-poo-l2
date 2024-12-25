@@ -1,17 +1,20 @@
 package resources;
 
 public class Wood extends Resource {
+    int quantity;
+    int maxQuantity;
+    private boolean regenerating = false; 
+    int timeRegeneration;
+
     public Wood(int quantity, int maxQuantity) {
-        super("Wood", quantity, maxQuantity);
+        super("Wood", quantity, maxQuantity,2000);
+        this.quantity=quantity;
+        this.maxQuantity=maxQuantity;
+        timeRegeneration=2000;
     }
 
-    @Override
-    public void regenerate() {
-        // Régénération spécifique au bois (par exemple, plus rapide)
-        if (getQuantity() < getMaxQuantity()) {
-            super.harvest(-2); // Ajoute 2 au stock
-            System.out.println("Le bois a été régénéré.");
-        }
-    }
+    
+
+    
 }
 

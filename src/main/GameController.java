@@ -7,6 +7,7 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.Timer;
+import resources.Resource;
 import world.AlgoDéplacement;
 import world.CellType;
 import world.Map;
@@ -37,7 +38,8 @@ public class GameController {
             public void mouseClicked(MouseEvent e) {
                 mouseMove(e.getX(),e.getY());
                 AlgoDéplacement.init(gameMap);
-
+                CollectRessource(e.getX(),e.getY());
+                
             }
         }
             
@@ -56,7 +58,7 @@ public class GameController {
         return k-1;
         
     }
-
+    //Souris listener
     private void  mouseMove(int x, int y){
         
         int curentX=gameMap.getPositionPlayer().x;
@@ -66,12 +68,8 @@ public class GameController {
         int newY=getyCell(y);
     
         List<int[]> chemin;
-        System.out.println("La souris est entrée sur le bouton !"+curentX);
-        System.out.println("La souris est entrée sur le bouton !"+curentY);
-        System.out.println("La souris est entrée sur le bouton !"+newX);
-        System.out.println("La souris est entrée sur le bouton !"+newY);
+        
         if(gameMap.isAccessible(newX,newY)){
-        System.out.println("letsgoooo");
         chemin=(ArrayList<int[]>) AlgoDéplacement.getChemin(gameMap,curentX,curentY,newX,newY);
         animerDeplacement(chemin);
         }
@@ -98,14 +96,26 @@ public class GameController {
                 currentIndex[0]++;
             } else {
                 ((Timer) e.getSource()).stop(); // Arrêter le timer une fois terminé
-                System.out.println("Animation terminée.");
             }
         });
     
         timer.start(); // Démarrer l'animation
     }
 
+    private void CollectRessource(int x, int y){
+        boolean accesToRessource=gameMap.accesRessource(getxCell(x), getyCell(y))&&((gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.WOOD)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.FIBER)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.IRON)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.COAL));
+        if(accesToRessource){
+            
+            Resource resource= (Resource)gameMap.getCell(getxCell(x), getyCell(y)).getType().getContent();
+            gameView.displayMessage("Vous avez pris "+resource.getQuantity()+ " unité de "+resource.getName());
+            resource.giveRessource();
+            
+        }
+    }
 
+
+
+    //Key Board listener
     private void handleKeyPress(int keyCode) {
         int playerX = (int) gameMap.getStartPosition().getX();
         int playerY = (int) gameMap.getStartPosition().getY();
