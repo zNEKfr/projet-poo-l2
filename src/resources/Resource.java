@@ -5,7 +5,8 @@ public abstract class Resource {
     private int quantity;      // Quantité disponible
     private int maxQuantity;   // Quantité maximale (capacité totale)
     private int timeRegeneration;
-    private boolean regenerating = false; 
+    private boolean regenerating = false;
+    private boolean takeResource=false; 
     
 
     public  Resource(String name, int quantity, int maxQuantity,int timeReg) {
@@ -14,7 +15,12 @@ public abstract class Resource {
         this.maxQuantity = maxQuantity;
         this.timeRegeneration=timeReg;
     }
-
+    public boolean getTakeResource(){
+        return takeResource;
+    }
+    public void setTakeResource(boolean a){
+         takeResource=a;
+    }
     public String getName() {
         return name;
     }
@@ -44,11 +50,13 @@ public abstract class Resource {
 
     public void giveRessource(){
         if(!isDepleted()){
+            takeResource=true;
             System.out.println("   voici la quantité"+this.quantity);
+            
             this.quantity=0;
         }
         else{
-            System.out.println("La quantité n'est pas encore disponible"+this.quantity);
+            System.out.println("La quantité n'est pas encore disponible"+" 0");
         }
     }
 

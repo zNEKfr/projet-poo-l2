@@ -39,7 +39,7 @@ public class GameController {
                 mouseMove(e.getX(),e.getY());
                 AlgoDéplacement.init(gameMap);
                 CollectRessource(e.getX(),e.getY());
-
+                
             }
         }
             
@@ -105,9 +105,9 @@ public class GameController {
     private void CollectRessource(int x, int y){
         boolean accesToRessource=gameMap.accesRessource(getxCell(x), getyCell(y))&&((gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.WOOD)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.FIBER)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.IRON)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.COAL));
         if(accesToRessource){
-            System.out.println("   aaaaa   ");
-            Resource a= (Resource)gameMap.getCell(getxCell(x), getyCell(y)).getType().getContent();
-            a.giveRessource();
+            gameView.displayMessage("Vous avez pris 5 unités de bois !");
+            Resource resource= (Resource)gameMap.getCell(getxCell(x), getyCell(y)).getType().getContent();
+            resource.giveRessource();
             
         }
     }
