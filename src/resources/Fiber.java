@@ -5,13 +5,13 @@ public class Fiber extends Resource {
         super("Fiber", quantity, maxQuantity,10000);
     }
 
-    //@Override
-    /*public void regenerate() {
-        // Régénération spécifique aux fibres végétales (plus rapide)
-        if (getQuantity() < getMaxQuantity()) {
-            super.harvest(-3); // Ajoute 3 au stock
-            System.out.println("Les fibres végétales ont été régénérées.");
-        }
-    }*/
+    public Fiber(int quantity){
+        super("Fiber", quantity);
+    }
+
+
+    public Fiber createCopy(){
+        return new Fiber(this.getQuantity());
+    }
 }
 

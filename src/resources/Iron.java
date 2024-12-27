@@ -5,12 +5,14 @@ public class Iron extends Resource {
         super("Iron", quantity, maxQuantity,30000);
     }
 
-    /*@Override
-    public void regenerate() {
-        // Régénération spécifique au fer (par exemple, plus lente)
-        if (getQuantity() < getMaxQuantity()) {
-            super.harvest(-1); // Ajoute 1 au stock
-            System.out.println("Le minerai de fer a été régénéré.");
-        }
-    }*/
+    public Iron(int quantity) {
+        super("Iron", quantity);
+    }
+
+
+    public Iron createCopy(){
+        return new Iron(this.getQuantity());
+    }
+
+    
 }

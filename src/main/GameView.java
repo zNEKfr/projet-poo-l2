@@ -58,7 +58,7 @@ public class GameView extends JPanel {
                     Resource resource = (Resource) cell.getType().getContent();
                     String quantity = String.valueOf(resource.getQuantity());
                     g.setColor(Color.RED);
-                    g.drawString(quantity, x * cellSize + 5, y * cellSize + 15);
+                    g.drawString(quantity, x * cellSize + 5, y * cellSize -5);
                 }
             }
         }

@@ -1,5 +1,5 @@
 package entities;
-
+import resources.*;
 
 
 public class Player {
@@ -7,13 +7,14 @@ public class Player {
     private final String name;
     private int xp;
     private int xpMax;
-    Inventory a;
+    private Inventory inventaire;
 
     public Player(String name){
         this.name=name;
         this.level=1;
         this.xp=0;
         xpMax=1000;
+        this.inventaire=new Inventory();
     }
 
     public int getLevel() {
@@ -36,6 +37,14 @@ public class Player {
 
     public void ActionResource(){
         upXp(30);
+    }
+
+    public void addInventory(Resource res){
+        inventaire.addInventory(res);
+    }
+
+    public Resource[] getInventory(){
+        return inventaire.getInventory();
     }
 
    

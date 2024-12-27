@@ -13,6 +13,16 @@ public class Wood extends Resource {
         timeRegeneration=2000;
     }
 
+    public Wood(int quantity){
+        super("Wood", quantity);
+    }
+
+    public Wood createCopy(){
+        return new Wood(this.getQuantity());
+    }
+
+    
+
     
 
     

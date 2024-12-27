@@ -1,5 +1,6 @@
 package main;
 
+import entities.*;
 import javax.swing.*;
 import world.Map;
 
@@ -15,11 +16,12 @@ public class Game {
         GameView gameView = new GameView(gameMap);
         long seed = 12345; // Une graine fixe pour générer toujours la même carte
         gameMap.generateMap(seed);
-
-
+        
+        
+        Player player=new Player("Kenz");
         // Créer le contrôleur
-        new GameController(gameMap, gameView);
-
+        new GameController(gameMap, gameView,player);
+        
         // Créer la fenêtre
         JFrame frame = new JFrame("Gestion de Ressources");
         frame.add(gameView);

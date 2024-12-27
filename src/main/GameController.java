@@ -1,5 +1,6 @@
 package main;
 
+import entities.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
@@ -16,12 +17,17 @@ import world.Map;
 public class GameController {
     private Map gameMap;
     private GameView gameView;
+    private Player player;
+    private Resource[] Inventory;
     
 
-    public GameController(Map gameMap, GameView gameView) {
+    public GameController(Map gameMap, GameView gameView, Player player) {
+        
         this.gameMap = gameMap;
         this.gameView = gameView;
         AlgoDéplacement.init(this.gameMap);
+        this.player=player;
+        this.Inventory = this.player.getInventory();
         gameView.setFocusable(true);
         gameView.addKeyListener(new KeyAdapter() {
             @Override
@@ -40,6 +46,7 @@ public class GameController {
                 AlgoDéplacement.init(gameMap);
                 CollectRessource(e.getX(),e.getY());
                 
+
             }
         }
             
@@ -103,11 +110,17 @@ public class GameController {
     }
 
     private void CollectRessource(int x, int y){
+
         boolean accesToRessource=gameMap.accesRessource(getxCell(x), getyCell(y))&&((gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.WOOD)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.FIBER)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.IRON)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.COAL));
         if(accesToRessource){
-            
             Resource resource= (Resource)gameMap.getCell(getxCell(x), getyCell(y)).getType().getContent();
             gameView.displayMessage("Vous avez pris "+resource.getQuantity()+ " unité de "+resource.getName());
+            player.addInventory(resource);
+            this.Inventory = this.player.getInventory();
+            System.out.println(" Taille du tableau "+ Inventory.length);
+                for(int i=0;i<Inventory.length;i++){
+                    System.out.println("il sagit de cette resource :"+Inventory[i].getName()+"avec une  quantité de :"+Inventory[i].getQuantity());
+                }
             resource.giveRessource();
             
         }

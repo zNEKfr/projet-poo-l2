@@ -15,6 +15,12 @@ public abstract class Resource {
         this.maxQuantity = maxQuantity;
         this.timeRegeneration=timeReg;
     }
+
+    public Resource(String name, int quantity){
+        this.name=name;
+        this.quantity=quantity;
+
+    }
     public boolean getTakeResource(){
         return takeResource;
     }
@@ -27,6 +33,9 @@ public abstract class Resource {
 
     public int getQuantity() {
         return quantity;
+    }
+    public void setQuantity(int qtt){
+        this.quantity=qtt;
     }
 
     public int getMaxQuantity() {
@@ -54,6 +63,7 @@ public abstract class Resource {
             System.out.println("   voici la quantité"+this.quantity);
             
             this.quantity=0;
+            
         }
         else{
             System.out.println("La quantité n'est pas encore disponible"+" 0");
@@ -79,6 +89,11 @@ public abstract class Resource {
             }).start();
         }
     }
+
+    public abstract Resource createCopy();
+
+
+   
 
     
 }
