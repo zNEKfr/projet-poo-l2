@@ -90,6 +90,10 @@ public abstract class Resource {
         }
     }
 
+    public void setInventory(int  qtt){
+        
+    }
+
     public abstract Resource createCopy();
 
 

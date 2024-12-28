@@ -120,7 +120,9 @@ public class GameController {
             System.out.println(" Taille du tableau "+ Inventory.length);
                 for(int i=0;i<Inventory.length;i++){
                     System.out.println("il sagit de cette resource :"+Inventory[i].getName()+"avec une  quantité de :"+Inventory[i].getQuantity());
+
                 }
+                gameView.displayInventaire(Inventory);
             resource.giveRessource();
             
         }

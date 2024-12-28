@@ -32,7 +32,6 @@ public class Inventory{
             this.resource.add(resource.createCopy());
             
         }
-        
        
     }
 
@@ -41,6 +40,7 @@ public class Inventory{
         Resource temp[]=new Resource[resource.size()];
         for (int i = 0; i < resource.size(); i++) {
             temp[i] = resource.get(i);
+            
         }
         return temp;
     }

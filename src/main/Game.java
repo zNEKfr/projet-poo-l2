@@ -11,14 +11,14 @@ public class Game {
         // Créer le modèle
         Map gameMap = new Map(20, 15);
 
-
+        Player player=new Player("Kenz");
         // Créer la vue
-        GameView gameView = new GameView(gameMap);
+        GameView gameView = new GameView(gameMap,player);
         long seed = 12345; // Une graine fixe pour générer toujours la même carte
         gameMap.generateMap(seed);
         
         
-        Player player=new Player("Kenz");
+        
         // Créer le contrôleur
         new GameController(gameMap, gameView,player);
         

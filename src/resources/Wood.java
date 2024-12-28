@@ -7,7 +7,7 @@ public class Wood extends Resource {
     int timeRegeneration;
 
     public Wood(int quantity, int maxQuantity) {
-        super("Wood", quantity, maxQuantity,2000);
+        super("Wood", quantity, maxQuantity,10000);
         this.quantity=quantity;
         this.maxQuantity=maxQuantity;
         timeRegeneration=2000;
