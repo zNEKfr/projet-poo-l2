@@ -77,6 +77,10 @@ public class Player {
         return name;
     }
 
+    public Inventory.Craft getCraftManager() {
+        return inventaire.new Craft();
+    }
+
    
 
      

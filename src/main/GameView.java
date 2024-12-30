@@ -101,17 +101,8 @@ public class GameView extends JPanel {
             g.setColor(Color.BLACK);
             g.drawString(takenResourceMessage, 20, 20); // Position du message
         }
-        if(this.showInventary){
-                for(int i=0;i<Inventaire.length;i++){
-            
-                g.setColor(Color.BLACK);
-                String InventaireEachRessource="Vous avez "+String.valueOf(Inventaire[i].getQuantity())+" de "+(Inventaire[i].getName());
-                g.drawString(InventaireEachRessource, 20, 40*(i+2));
-                g.drawImage(Inventaire[i].getImage(),30,40*(i+2),20,20,null);
-            }
-        }
+        
 
-       
     }
 
     /**
@@ -140,24 +131,7 @@ public class GameView extends JPanel {
         repaint(); // Mise à jour immédiate de l'affichage
     }
 
-    /*public void displayInventaire(Resource[] tab, boolean actif) {
-        if(actif){
-            showInventary=actif;
-        inventaryTimer= new Timer(1000, e -> {
-            Inventaire=player1.getInventory();
-            repaint(); // Mise à jour de l'affichage
-        });
-        this.inventaryTimer.setRepeats(true);
-        this.inventaryTimer.start();
-
-        repaint(); // Mise à jour immédiate de l'affichage
-        }
-        else{
-            showInventary=actif;
-            this.inventaryTimer.stop();
-            repaint();
-        }
-    }*/
+   
 
     public void updateInventory(boolean state) {
             showInventary=state;
@@ -178,7 +152,6 @@ public class GameView extends JPanel {
                 Cell cell = gameMap.getCell(x, y);
                 if (cell != null && cell.getType().isResource()) {
                     Resource resource = (Resource) cell.getType().getContent();
-                    System.out.println(resource.getName()+"...... ");
                     resource.regenerate();
                 }
             }

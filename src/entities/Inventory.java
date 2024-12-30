@@ -1,8 +1,8 @@
 package entities;
 import java.util.ArrayList;
+import main.Armes.Recette;
 import main.Recuperable;
 import resources.*;
-import world.CellType;
 
 public class Inventory{
 
@@ -13,7 +13,7 @@ public class Inventory{
     
 
     public Inventory(){
-        resource=new ArrayList<Recuperable>();
+        resource=new ArrayList<>();
         
     }
     
@@ -48,8 +48,50 @@ public class Inventory{
 
    
 
-   class Craft{
-    //A completer plus tard
+   public class Craft {
+
+        // Vérifier si une recette peut être réalisée
+        public boolean canCraft(Recette recette) {
+            for (String ingredientName : recette.getIngredients().keySet()) {
+                int requiredQuantity = recette.getIngredients().get(ingredientName);
+
+                boolean found = false;
+                for (Recuperable item : resource) {
+                    if (item.getName().equals(ingredientName) && item.getQuantity() >= requiredQuantity) {
+                        found = true;
+                        System.out.println("can craft");
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    return false; // Pas assez de cet ingrédient
+                }
+            }
+            return true; // Toutes les ressources nécessaires sont disponibles
+        }
+
+        // Réaliser le craft en consommant les ressources
+        public boolean craft(Recette recette) {
+            if (!canCraft(recette)) {
+                return false; // Impossible de crafter
+            }
+
+            // Consommer les ressources nécessaires
+            for (String ingredientName : recette.getIngredients().keySet()) {
+                int requiredQuantity = recette.getIngredients().get(ingredientName);
+
+                for (Recuperable item : resource) {
+                    if (item.getName().equals(ingredientName)) {
+                        item.setQuantity(item.getQuantity() - requiredQuantity);
+                        break;
+                    }
+                }
+            }
+
+            System.out.println("Craft réussi !");
+            return true; // Craft réussi
+        }
     }
 }
 

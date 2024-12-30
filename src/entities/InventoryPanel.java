@@ -1,9 +1,12 @@
 package entities;
 
 import java.awt.*;
+import java.util.List;
+import java.util.Map;
 import javax.swing.*;
+import main.Armes.Recette;
+import main.Armes.RecipeManager;
 import main.Recuperable;
-import resources.*;
 
 public class InventoryPanel extends JPanel {
     private Player player;
@@ -115,6 +118,7 @@ public class InventoryPanel extends JPanel {
 
         inventorySection.revalidate(); // Réorganise les composants
         inventorySection.repaint();    // Redessine le panneau
+        updateCraft();
     }
 
     /**
@@ -122,19 +126,53 @@ public class InventoryPanel extends JPanel {
      */
     public void updateCraft() {
         craftSection.removeAll(); // Supprime les anciens composants
-
-        // Exemple : Ajout de données fictives pour les crafts
-        for (int i = 1; i <= 3; i++) {
-            JLabel nameLabel = new JLabel("Craft " + i, SwingConstants.CENTER);
-            JLabel quantityLabel = new JLabel("x" + (i * 10), SwingConstants.CENTER);
-            JLabel imageLabel = new JLabel(new ImageIcon(new ImageIcon("path/to/icon.png").getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH)));
-
-            craftSection.add(nameLabel);       // Colonne 1
-            craftSection.add(quantityLabel);   // Colonne 2
-            craftSection.add(imageLabel);      // Colonne 3
+    
+        // Récupère toutes les recettes disponibles
+        List<Recette> recipes = RecipeManager.getAllRecipes();
+    
+        // Utilise le gestionnaire de crafting du joueur
+        Inventory.Craft craftManager = player.getCraftManager();
+    
+        for (Recette recette : recipes) {
+            if (craftManager.canCraft(recette)) {
+                // Nom de l'objet à crafter
+                JLabel nameLabel = new JLabel("<html><b>" + recette.getResultName() + "</b></html>", SwingConstants.CENTER);
+                nameLabel.setFont(new Font("Arial", Font.BOLD, 14));
+    
+                // Liste des ingrédients nécessaires
+                JLabel ingredientLabel = new JLabel("<html>" + formatIngredients(recette) + "</html>", SwingConstants.LEFT);
+    
+                // Bouton de craft
+                JButton craftButton = new JButton("Crafter");
+                craftButton.addActionListener(e -> {
+                    if (craftManager.craft(recette)) {
+                        JOptionPane.showMessageDialog(this, "Craft réussi : " + recette.getResultName());
+                        updateInventory(); // Rafraîchit l'inventaire après crafting
+                        updateCraft();     // Rafraîchit la section des crafts
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Ressources insuffisantes !");
+                    }
+                });
+    
+                // Ajouter les composants à la grille
+                craftSection.add(nameLabel);        // Nom de l'objet
+                craftSection.add(ingredientLabel); // Ingrédients
+                craftSection.add(craftButton);     // Bouton
+            }
         }
-
-        craftSection.revalidate(); // Réorganise les composants
-        craftSection.repaint();    // Redessine le panneau
+    
+        craftSection.revalidate();
+        craftSection.repaint();
     }
+    
+    
+
+    private String formatIngredients(Recette recette) {
+        StringBuilder sb = new StringBuilder("<b>Ingrédients :</b><br>");
+        for (Map.Entry<String, Integer> entry : recette.getIngredients().entrySet()) {
+            sb.append(entry.getKey()).append(": ").append(entry.getValue()).append("<br>");
+        }
+        return sb.toString();
+    }
+    
 }

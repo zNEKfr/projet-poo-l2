@@ -1,27 +1,29 @@
 package main.Armes;
-import main.*;
 
-public  abstract class  Arme extends Recuperable{
 
-    private int degat;
+public class Arme {
+    private final String nom;
+    private final int degats;
+    private final Recette recette; // La recette pour fabriquer cette arme
 
-    public Arme(String nom,int quantity,int prix,int degat){
-        super(nom,quantity,prix);
-        this.degat=degat;
+    // Constructeur
+    public Arme(String nom, int degats, Recette recette) {
+        this.nom = nom;
+        this.degats = degats;
+        this.recette = recette;
     }
 
-
-    public int getDegat() {
-        return degat;
+    // Getters
+    public String getNom() {
+        return nom;
     }
 
-    public void setDegat(int degat) {
-        this.degat = degat;
+    public int getDegats() {
+        return degats;
     }
 
-    
+    public Recette getRecette() {
+        return recette;
+    }
 
-
-   
-    
 }
