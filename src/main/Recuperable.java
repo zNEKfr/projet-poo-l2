@@ -43,4 +43,7 @@ public abstract class Recuperable {
     public void setPrix(int prix) {
         this.prix = prix;
     }
+
+        public abstract Recuperable createCopy();
+
 }
