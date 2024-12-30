@@ -138,6 +138,8 @@ public class Map {
         } else if (resource instanceof Wood) {
             grid[resourceX][resourceY].setType(CellType.WOOD);
             grid[resourceX][resourceY].getType().create(10, 20);
+            grid[resourceX][resourceY].getType().getContent().getClass();
+
 
         } else if (resource instanceof Coal) {
             grid[resourceX][resourceY].setType(CellType.COAL);

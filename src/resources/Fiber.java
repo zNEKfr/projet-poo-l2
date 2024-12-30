@@ -1,5 +1,8 @@
 package resources;
 
+import java.awt.Image;
+import main.utils.ImageLoader;
+
 public class Fiber extends Resource {
     public Fiber(int quantity, int maxQuantity) {
         super("Fiber", quantity, maxQuantity,10000);
@@ -12,6 +15,10 @@ public class Fiber extends Resource {
 
     public Fiber createCopy(){
         return new Fiber(this.getQuantity());
+    }
+
+    public Image getImage(){
+        return ImageLoader.getImage("fiber");
     }
 }
 

@@ -1,8 +1,9 @@
 package resources;
 
-public abstract class Resource {
-    public String name;       // Nom de la ressource
-    private int quantity;      // Quantité disponible
+import java.awt.Image;
+import main.*;
+
+public abstract class Resource extends Recuperable{
     private int maxQuantity;   // Quantité maximale (capacité totale)
     private int timeRegeneration;
     private boolean regenerating = false;
@@ -10,15 +11,13 @@ public abstract class Resource {
     
 
     public  Resource(String name, int quantity, int maxQuantity,int timeReg) {
-        this.name = name;
-        this.quantity = quantity;
+        super(name,quantity);
         this.maxQuantity = maxQuantity;
         this.timeRegeneration=timeReg;
     }
 
     public Resource(String name, int quantity){
-        this.name=name;
-        this.quantity=quantity;
+        super(name,quantity);
 
     }
     public boolean getTakeResource(){
@@ -27,32 +26,23 @@ public abstract class Resource {
     public void setTakeResource(boolean a){
          takeResource=a;
     }
-    public String getName() {
-        return name;
-    }
 
-    public int getQuantity() {
-        return quantity;
-    }
-    public void setQuantity(int qtt){
-        this.quantity=qtt;
-    }
 
     public int getMaxQuantity() {
         return maxQuantity;
     }
 
     public void harvest(int amount) {
-        if (amount > 0 && quantity >= amount) {
-            quantity -= amount;
-            System.out.println(amount + " " + name + " récoltés. Reste : " + quantity);
+        if (amount > 0 && getQuantity()>= amount) {
+            setQuantity(getQuantity()-amount); 
+            System.out.println(amount + " " + getName() + " récoltés. Reste : " + getQuantity());
         } else {
             System.out.println("Quantité insuffisante pour récolter !");
         }
     }
 
     public boolean isDepleted() {
-        return quantity <= 0;
+        return getQuantity() <= 0;
     }
 
     
@@ -60,9 +50,9 @@ public abstract class Resource {
     public void giveRessource(){
         if(!isDepleted()){
             takeResource=true;
-            System.out.println("   voici la quantité"+this.quantity);
+            System.out.println("   voici la quantité"+this.getQuantity());
             
-            this.quantity=0;
+            this.setQuantity(0);
             
         }
         else{
@@ -72,13 +62,12 @@ public abstract class Resource {
 
 
     public void regenerate() {
-        if (quantity < maxQuantity && !regenerating) { // Si la ressource n'a pas atteint la limite et qu'elle n'est pas en régénération
+        if (getQuantity() < maxQuantity && !regenerating) { // Si la ressource n'a pas atteint la limite et qu'elle n'est pas en régénération
             regenerating = true; // Indique que la régénération a commencé
             new Thread(() -> { // Utilisation d'un thread pour régénérer la ressource en arrière-plan
-                while (quantity < maxQuantity) {
+                while (getQuantity() < maxQuantity) {
                     try {
-                        quantity++; // Augmenter la quantité
-                        System.out.println(name + " régénéré. Nouvelle quantité : " + quantity);
+                        setQuantity(getQuantity()+1);
                         Thread.sleep(timeRegeneration); // Délai entre chaque régénération (1 seconde)
     
                     } catch (InterruptedException e) {
@@ -96,9 +85,10 @@ public abstract class Resource {
 
     public abstract Resource createCopy();
 
+    public abstract Image getImage();
+
 
    
 
     
 }
-

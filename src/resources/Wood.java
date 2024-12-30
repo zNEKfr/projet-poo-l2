@@ -1,5 +1,8 @@
 package resources;
 
+import java.awt.Image;
+import main.utils.ImageLoader;
+
 public class Wood extends Resource {
     int quantity;
     int maxQuantity;
@@ -19,6 +22,10 @@ public class Wood extends Resource {
 
     public Wood createCopy(){
         return new Wood(this.getQuantity());
+    }
+
+    public Image getImage(){
+        return ImageLoader.getImage("wood");
     }
 
     
