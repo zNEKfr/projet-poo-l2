@@ -61,6 +61,7 @@ public class GameView extends JPanel {
         new Thread(() -> {
             while (true) {
                 regenerateResources();
+                
                 try {
                     Thread.sleep(1000); // Intervalle entre deux régénérations
                 } catch (InterruptedException e) {

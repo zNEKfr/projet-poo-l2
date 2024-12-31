@@ -143,7 +143,7 @@ public class InventoryPanel extends JPanel {
                 JLabel ingredientLabel = new JLabel("<html>" + formatIngredients(recette) + "</html>", SwingConstants.LEFT);
     
                 // Bouton de craft
-                JButton craftButton = new JButton("Crafter");
+                JButton craftButton = new JButton("Crafter "+ (recette.getCraftingTime() / 1000) + "s");
                 craftButton.addActionListener(e -> {
                     if (craftManager.craft(recette)) {
                         JOptionPane.showMessageDialog(this, "Craft réussi : " + recette.getResultName());
