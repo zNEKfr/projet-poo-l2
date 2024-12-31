@@ -21,7 +21,7 @@ public class GameController {
     private Player player;
     private Recuperable[] Inventory;
     public boolean QPress;
-    
+    private Market market;
 
     public GameController(Map gameMap, GameView gameView, Player player) {
         
@@ -31,6 +31,36 @@ public class GameController {
         this.player=player;
         this.Inventory = this.player.getInventory();
         this.QPress=false;
+        this.market = new Market(); 
+        gameView.setFocusable(true);
+        gameView.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int cellX = getxCell(e.getX());
+                int cellY = getyCell(e.getY());
+
+               // Position actuelle du joueur
+    int playerX = (int) gameMap.getPositionPlayer().getX();
+    int playerY = (int) gameMap.getPositionPlayer().getY();
+
+    // Position du marché
+    int marketX = (int) gameMap.getMarketPosition().getX();
+    int marketY = (int) gameMap.getMarketPosition().getY();
+
+    // Vérifie si le joueur est adjacent au marché
+    if (Math.abs(playerX - marketX) <= 1 && Math.abs(playerY - marketY) <= 1) {
+        openMarketInterface(); // Le joueur est adjacent au marché, ouvre l'interface
+    } else {
+        // Autres actions comme déplacement ou collecte de ressources
+        mouseMove(e.getX(), e.getY());
+        CollectRessource(e.getX(), e.getY());
+    }
+                                }
+                    
+                                private void openMarketInterface() {
+                                    gameView.displayMarket(player, market); // Affiche le marché via GameView
+                                }
+        });
         gameView.setFocusable(true);
         gameView.addKeyListener(new KeyAdapter() {
             @Override

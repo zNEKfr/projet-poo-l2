@@ -83,38 +83,13 @@ public class Map {
     System.out.println("Création du joueur, et position initiale" + startX + ", " + startY + ")");
 
     // Étape 4 : Placer la case du marché (MARKET)
-    int marketX, marketY;
-    do {
-        Random random = new Random();
-        int[] numbers = {0, 1};
-        int randomIndex1 = random.nextInt(numbers.length);
-        int randomIndex2 = random.nextInt(numbers.length);
-
-        int randomNumber1 = numbers[randomIndex1];
-        int randomNumber2=numbers[randomIndex2];
-
-        if(randomNumber1==0&&randomNumber2==0){
-            marketX = 0;
-            marketY = rand.nextInt(height);
-        }
-        else if(randomNumber1==1&&randomNumber2==0){
-            marketX = width-1;
-            marketY = rand.nextInt(height);
-        }
-        else if(randomNumber1==0&&randomNumber2==1){
-            marketY=0;
-            marketX = rand.nextInt(width);
-        }
-        else {
-        marketX = rand.nextInt(width);
-        marketY = height-1;}
-
-    } while (grid[marketX][marketY].getType() != CellType.EMPTY); // MARKET doit être placé sur une case "sablet"
-
+    int marketX = 47;
+    int marketY = 4;
+    marketPosition = new Point(marketX, marketY); // Stocker la position du marché
     grid[marketX][marketY] = new Cell(CellType.MARKET);
-    
-    
     System.out.println("Marché placé à : (" + marketX + ", " + marketY + ")");
+    
+    
 
     Resource[] resources = {
         new Iron(10, 20), new Iron(10, 20), // 2 Fers
