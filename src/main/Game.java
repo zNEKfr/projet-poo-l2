@@ -1,33 +1,31 @@
 package main;
 
+import entities.*;
 import javax.swing.*;
 import world.Map;
 
 public class Game {
-    
 
     public static void main(String[] args) {
-        // Créer le modèle
-        Map gameMap = new Map(20, 15);
+        // Initialisation du modèle
+        Map gameMap = new Map(48, 30);
+        Player player = new Player("Kenz");
 
+        // Vue principale
+        GameView gameView = new GameView(gameMap, player);
 
-        // Créer la vue
-        GameView gameView = new GameView(gameMap);
-        long seed = 12345; // Une graine fixe pour générer toujours la même carte
+        // Génération de la carte
+        long seed = 12345;
         gameMap.generateMap(seed);
 
-
-        // Créer le contrôleur
-        new GameController(gameMap, gameView);
+        // Contrôleur
+        new GameController(gameMap, gameView, player);
 
         // Créer la fenêtre
         JFrame frame = new JFrame("Gestion de Ressources");
-        frame.add(gameView);
-        frame.pack();
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(800, 600);
+        frame.add(gameView); // Ajouter GameView, qui contient l'inventaire centré
         frame.setVisible(true);
     }
-    
-    
-    
 }

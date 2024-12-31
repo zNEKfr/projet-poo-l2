@@ -1,5 +1,6 @@
 package entities;
-
+import main.Recuperable;
+import resources.*;
 
 
 public class Player {
@@ -7,13 +8,22 @@ public class Player {
     private final String name;
     private int xp;
     private int xpMax;
-    Inventory a;
+    private Inventory inventaire;
+    private double life;
+    private double maxlife;
+    private double maxeat;
+    private double eat;
+    private int argent;
 
     public Player(String name){
         this.name=name;
         this.level=1;
         this.xp=0;
-        xpMax=1000;
+        this.xpMax=100;
+        this.inventaire=new Inventory();
+        this.life=3;
+        this.eat=5;
+        this.argent=0;
     }
 
     public int getLevel() {
@@ -23,6 +33,7 @@ public class Player {
         this.xp=this.xp%xpMax;
         this.xpMax*=2;
         level++;
+
         
     }
     
@@ -36,6 +47,38 @@ public class Player {
 
     public void ActionResource(){
         upXp(30);
+    }
+
+    public void addInventory(Resource res){
+        inventaire.addInventory(res);
+    }
+
+    public Recuperable[] getInventory(){
+        return inventaire.getInventory();
+    }
+
+    public double getLife() {
+        return life;
+    }
+
+    public void setLife(double life) {
+        this.life = life;
+    }
+
+    public double getEat() {
+        return eat;
+    }
+
+    public void setEat(double eat) {
+        this.eat = eat;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Inventory.Craft getCraftManager() {
+        return inventaire.new Craft();
     }
 
    

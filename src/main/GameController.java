@@ -1,5 +1,6 @@
 package main;
 
+import entities.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
@@ -9,6 +10,7 @@ import java.util.List;
 import javax.swing.Timer;
 import resources.Resource;
 import world.AlgoDéplacement;
+import world.Cell;
 import world.CellType;
 import world.Map;
 
@@ -16,12 +18,19 @@ import world.Map;
 public class GameController {
     private Map gameMap;
     private GameView gameView;
+    private Player player;
+    private Recuperable[] Inventory;
+    public boolean QPress;
     
 
-    public GameController(Map gameMap, GameView gameView) {
+    public GameController(Map gameMap, GameView gameView, Player player) {
+        
         this.gameMap = gameMap;
         this.gameView = gameView;
         AlgoDéplacement.init(this.gameMap);
+        this.player=player;
+        this.Inventory = this.player.getInventory();
+        this.QPress=false;
         gameView.setFocusable(true);
         gameView.addKeyListener(new KeyAdapter() {
             @Override
@@ -29,6 +38,7 @@ public class GameController {
                 
                 handleKeyPress(e.getKeyCode());
                 AlgoDéplacement.init(gameMap);
+                inventaryKeyPress(e.getKeyCode());
             }
         });
 
@@ -40,6 +50,7 @@ public class GameController {
                 AlgoDéplacement.init(gameMap);
                 CollectRessource(e.getX(),e.getY());
                 
+
             }
         }
             
@@ -102,16 +113,26 @@ public class GameController {
         timer.start(); // Démarrer l'animation
     }
 
-    private void CollectRessource(int x, int y){
-        boolean accesToRessource=gameMap.accesRessource(getxCell(x), getyCell(y))&&((gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.WOOD)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.FIBER)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.IRON)||(gameMap.getCell(getxCell(x), getyCell(y)).getType()==CellType.COAL));
-        if(accesToRessource){
-            
-            Resource resource= (Resource)gameMap.getCell(getxCell(x), getyCell(y)).getType().getContent();
-            gameView.displayMessage("Vous avez pris "+resource.getQuantity()+ " unité de "+resource.getName());
-            resource.giveRessource();
-            
+    private void CollectRessource(int x, int y) {
+        int cellX = getxCell(x);
+        int cellY = getyCell(y);
+        Cell cell = gameMap.getCell(cellX, cellY);
+
+        if (cell != null) {
+            CellType cellType = cell.getType();
+            boolean accesToRessource = gameMap.accesRessource(cellX, cellY) &&
+                                       (cellType == CellType.WOOD || cellType == CellType.FIBER || 
+                                        cellType == CellType.IRON || cellType == CellType.COAL);
+
+            if (accesToRessource) {
+                Resource resource = (Resource) cell.getType().getContent();
+                gameView.displayMessage("Vous avez pris " + resource.getQuantity() + " unité de " + resource.getName());
+                player.addInventory(resource);
+                resource.giveRessource();
+            }
         }
     }
+
 
 
 
@@ -138,5 +159,18 @@ public class GameController {
         }
     }
 
-   
-}
+    public void inventaryKeyPress(int keyCode){
+        if(!QPress&&keyCode==KeyEvent.VK_I){
+            QPress=true;
+            gameView.updateInventory(QPress);
+        }
+        else if (QPress&&keyCode==KeyEvent.VK_I|keyCode==KeyEvent.VK_ESCAPE) {
+            QPress=false;
+            gameView.updateInventory(QPress);
+        }
+
+        }
+    }
+
+
+

@@ -1,16 +1,29 @@
 package resources;
 
+import java.awt.Image;
+import main.utils.ImageLoader;
+
 public class Coal extends Resource {
+        private Image coal = ImageLoader.getImage("coal");
+
     public Coal(int quantity, int maxQuantity) {
         super("Coal", quantity, maxQuantity,50000);
     }
 
-    /*@Override
-    public void regenerate() {
-        // Régénération spécifique au charbon (par exemple, modérée)
-        if (getQuantity() < getMaxQuantity()) {
-            super.harvest(-1); // Ajoute 1 au stock
-            System.out.println("Le charbon a été régénéré.");
-        }
-    }*/
+    
+
+    public Coal(int quantity){
+        super("Coal", quantity);
+    } 
+
+
+    public Coal createCopy(){
+        return new Coal(this.getQuantity());
+    }
+
+    public Image getImage(){
+        return coal;
+    }
+
+    
 }
