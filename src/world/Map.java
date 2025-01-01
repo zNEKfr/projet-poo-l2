@@ -110,11 +110,11 @@ public class Map {
         marketY = height-1;}
 
     } while (grid[marketX][marketY].getType() != CellType.EMPTY); // MARKET doit être placé sur une case "sablet"
-
+    marketPosition = new Point(marketX, marketY); // Stocker la position du marché
     grid[marketX][marketY] = new Cell(CellType.MARKET);
-    
-    
     System.out.println("Marché placé à : (" + marketX + ", " + marketY + ")");
+    
+    
 
     Resource[] resources = {
         new Iron(10, 20), new Iron(10, 20), // 2 Fers

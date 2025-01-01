@@ -28,14 +28,14 @@ public class GameView extends JPanel {
     private Timer messageTimer; // Timer pour gérer la durée d'affichage du message
     private Timer inventaryTimer;
     private InventoryPanel inventoryPanel;
+    
 
    
-
+   
     public GameView(Map gameMap,Player player) {
         this.gameMap = gameMap;
         this.setPreferredSize(new Dimension(gameMap.getWidth() * cellSize, gameMap.getHeight() * cellSize));
         this.player1=player;
-        
         setLayout(new GridBagLayout());
 
         // Créer InventoryPanel et définir ses dimensions
@@ -73,6 +73,12 @@ public class GameView extends JPanel {
 
 
         
+    }
+
+
+    public void displayMarket(Market market,MarketPanel Market){
+        Market.displayMarket(player1, market);
+        Market.setVisible(true);
     }
 
     @Override
@@ -139,10 +145,14 @@ public class GameView extends JPanel {
             
             inventoryPanel.updateInventory();
             inventoryPanel.setVisible(state);
-
-            
             
     }
+
+    public void updateMarket(boolean state){
+
+    }
+
+    
 
     /**
      * Régénère les ressources sur la carte.
@@ -157,8 +167,10 @@ public class GameView extends JPanel {
                 }
             }
         }
-        repaint(); // Mise à jour de l'affichage
+        repaint(); // Mise à ;jour de l'affichage
     }
 
+    
+    
     
 }

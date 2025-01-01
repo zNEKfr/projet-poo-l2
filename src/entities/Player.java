@@ -26,6 +26,16 @@ public class Player {
         this.argent=0;
     }
 
+    private int money;
+
+    public int getMoney() {
+        return money;
+    }
+    
+    public void addMoney(int amount) {
+        money += amount;
+    }
+    
     public int getLevel() {
         return level;
     }
@@ -56,6 +66,7 @@ public class Player {
     public Recuperable[] getInventory(){
         return inventaire.getInventory();
     }
+  
 
     public double getLife() {
         return life;
