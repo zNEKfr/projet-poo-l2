@@ -22,6 +22,7 @@ public class GameController {
     private Recuperable[] Inventory;
     public boolean QPress;
     private Market market;
+    private MarketPanel Market;
 
     public GameController(Map gameMap, GameView gameView, Player player) {
         
@@ -31,7 +32,8 @@ public class GameController {
         this.player=player;
         this.Inventory = this.player.getInventory();
         this.QPress=false;
-        this.market = new Market(); 
+        this.market = new Market(player); 
+        this.Market=new MarketPanel(this.player, this.market);
         gameView.setFocusable(true);
         gameView.addMouseListener(new MouseAdapter() {
             @Override
@@ -56,11 +58,14 @@ public class GameController {
         CollectRessource(e.getX(), e.getY());
     }
                                 }
-                    
+
                                 private void openMarketInterface() {
-                                    gameView.displayMarket(player, market); // Affiche le marché via GameView
+                                    gameView.displayMarket(market,Market); // Affiche le marché via GameView
                                 }
+                               
         });
+
+        
         gameView.setFocusable(true);
         gameView.addKeyListener(new KeyAdapter() {
             @Override

@@ -2,24 +2,30 @@ package entities;
 
 import java.util.HashMap;
 import java.util.Map;
+import main.Recuperable;
 
 public class Market {
-    private Map<String, Integer> resourcePrices; // Prix des ressources
+    private Map<String, Integer> RecuperablePrices; // Prix des ressources
     private Map<String, Integer> machinePrices;  // Prix des machines
+    Player player;
 
-    public Market() {
-        resourcePrices = new HashMap<>();
+
+    public Market(Player player) {
+        RecuperablePrices = new HashMap<>();
         machinePrices = new HashMap<>();
         initializePrices();
+        
+        this.player=player;
+
     }
 
     // Initialiser les prix des ressources et des machines
    // Ajoute une liste pour les variantes de machines
 private void initializePrices() {
-    resourcePrices.put("Iron", 10);
-    resourcePrices.put("Wood", 5);
-    resourcePrices.put("Coal", 8);
-    resourcePrices.put("Fiber", 12);
+    RecuperablePrices.put("Iron", 10);
+    RecuperablePrices.put("Wood", 5);
+    RecuperablePrices.put("Coal", 8);
+    RecuperablePrices.put("Fiber", 12);
 
     machinePrices.put("Harvester", 100);
     machinePrices.put("Factory", 150);
@@ -33,8 +39,8 @@ private void initializePrices() {
 
 
     // Obtenir le prix d'une ressource
-    public int getResourcePrice(String resourceName) {
-        return resourcePrices.getOrDefault(resourceName, 0);
+    public int getResourcePrice(Recuperable resource) {
+        return resource.getPrix();
     }
 
     // Obtenir le prix d'une machine
@@ -43,18 +49,18 @@ private void initializePrices() {
     }
 
     public Map<String, Integer> getResourcePrices() {
-        return resourcePrices;
+        return RecuperablePrices;
     }
 
     public Map<String, Integer> getMachinePrices() {
         return machinePrices;
     }
     // Méthode pour vendre une ressource
-public int sellResource(String resourceName, int quantity, int availableQuantity) {
+public int sellResource(Recuperable resource, int quantity, int availableQuantity) {
     if (quantity <= 0 || quantity > availableQuantity) {
         return 0; // Transaction invalide
     }
-    int pricePerUnit = getResourcePrice(resourceName);
+    int pricePerUnit = getResourcePrice(resource);
     return pricePerUnit * quantity; // Montant gagné
 }
 
@@ -63,6 +69,8 @@ public boolean buyMachine(String machineName, int playerMoney) {
     int price = getMachinePrice(machineName);
     return playerMoney >= price; // Retourne true si le joueur a assez d'argent
 }
+
+
 
 }
 

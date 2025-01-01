@@ -7,11 +7,15 @@ import main.utils.ImageLoader;
 public class Arme extends Recuperable {
     private final int degats;
     private Recette recette;
+    private int level;
+    private int price;
 
-    public Arme(String nom, int degats, int quantity, Recette recette) {
-        super(nom, quantity);
+    public Arme(String nom, int degats, int quantity,int level,int price, Recette recette) {
+        super(nom, quantity,price);
         this.degats = degats;
         this.recette = recette;
+        this.level=1;
+        this.price=price;
     }
 
     public int getDegats() {
@@ -27,7 +31,7 @@ public class Arme extends Recuperable {
     }
 
     public Arme createCopy() {
-        return new Arme(super.getName(), this.degats, this.getQuantity(), recette);
+        return new Arme(super.getName(), this.degats, this.getQuantity(),this.level,this.price, recette);
     }
 
      public Image getImage(){
@@ -40,5 +44,21 @@ public class Arme extends Recuperable {
         if(super.getName()=="Épée")
         return ImageLoader.getImage("sword");
         else {return null;}
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+    public int getPrice() {
+        return price;
+    }
+
+    public void setPrice(int price) {
+        this.price = price;
     }
 }
