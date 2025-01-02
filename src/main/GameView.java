@@ -25,14 +25,17 @@ public class GameView extends JPanel {
     private String takenResourceMessage = null; // Message à afficher temporairement
     private boolean showMessage = false; // Flag pour afficher le message
     private boolean showInventary=false;
+    private boolean showUsine=false;
     private Timer messageTimer; // Timer pour gérer la durée d'affichage du message
     private Timer inventaryTimer;
     private InventoryPanel inventoryPanel;
+    private FactoryPanel factoryPanel;
     
 
    
    
     public GameView(Map gameMap,Player player) {
+        
         this.gameMap = gameMap;
         this.setPreferredSize(new Dimension(gameMap.getWidth() * cellSize, gameMap.getHeight() * cellSize));
         this.player1=player;
@@ -42,7 +45,7 @@ public class GameView extends JPanel {
         inventoryPanel = new InventoryPanel(player);
         inventoryPanel.setPreferredSize(new Dimension(400, 400)); // Taille préférée de l'inventaire
         inventoryPanel.setBackground(Color.GRAY); // Fond gris
-
+        factoryPanel=null;
         // Ajouter InventoryPanel avec des contraintes pour le centrer
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridx = 0; // Colonne
@@ -79,6 +82,29 @@ public class GameView extends JPanel {
     public void displayMarket(Market market,MarketPanel Market){
         Market.displayMarket(player1, market);
         Market.setVisible(true);
+    }
+
+    public void displayFactory(Factory factory) {
+        if (factoryPanel == null) {
+            factoryPanel = new FactoryPanel(factory, this.player1);
+            factoryPanel.setPreferredSize(new Dimension(600, 400));
+            factoryPanel.setBackground(Color.GRAY);
+
+            // Ajouter FactoryPanel
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.gridx = 0;
+            gbc.gridy = 1;
+            gbc.weightx = 1.0;
+            gbc.weighty = 1.0;
+            gbc.anchor = GridBagConstraints.CENTER;
+            gbc.fill = GridBagConstraints.BOTH;
+            add(factoryPanel, gbc);
+        }
+
+        factoryPanel.updateInventory(); // Mettre à jour l'inventaire de l'usine
+        factoryPanel.setVisible(true);
+        revalidate();
+        repaint();
     }
 
     @Override
@@ -142,14 +168,21 @@ public class GameView extends JPanel {
 
     public void updateInventory(boolean state) {
             showInventary=state;
-            
+            System.out.println("la couleur du bool"+state);
             inventoryPanel.updateInventory();
             inventoryPanel.setVisible(state);
-            
+            repaint();
     }
 
     public void updateMarket(boolean state){
 
+    }
+
+    public void updateUsine(boolean state){
+        
+        factoryPanel.updateInventory();
+        factoryPanel.setVisible(state);
+        repaint();
     }
 
     

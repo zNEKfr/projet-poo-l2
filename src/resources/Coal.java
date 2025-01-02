@@ -13,7 +13,7 @@ public class Coal extends Resource {
     
 
     public Coal(int quantity){
-        super("Coal", quantity);
+        super("Coal", quantity,30);
     } 
 
 

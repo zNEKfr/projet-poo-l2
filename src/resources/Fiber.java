@@ -5,11 +5,11 @@ import main.utils.ImageLoader;
 
 public class Fiber extends Resource {
     public Fiber(int quantity, int maxQuantity) {
-        super("Fiber", quantity, maxQuantity,10000);
+        super("Fiber", quantity,maxQuantity,10000);
     }
 
     public Fiber(int quantity){
-        super("Fiber", quantity);
+        super("Fiber", quantity,1);
     }
 
 

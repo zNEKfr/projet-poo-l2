@@ -14,6 +14,7 @@ public class Map {
     private Cell[][] grid;
     private Point playerPosition;
     private Point marketPosition;
+    private Point MachinePos;
 
     // Constructeur
     public Map(int width, int height) {
@@ -153,20 +154,28 @@ public class Map {
         System.out.println("Ressource placée : " + resource.getClass().getSimpleName() + " à (" + resourceX + ", " + resourceY + ")");
     }
 
-
-    // Étape 6 : Placer une machine (MACHINE)
-
+   
+    
+    //Étape 6 : Placer une machine (MACHINE)
     int machineX, machineY;
     do {
         machineX = rand.nextInt(width);
         machineY = rand.nextInt(height);
     } while (grid[machineX][machineY].getType() != CellType.RESOURCE); // Les machines ne peuvent être placées que sur du "grasst"
 
-
-    grid[machineX][machineY] = new Cell(CellType.MACHINE);
-    grid[machineX][machineY].getType().create(10, 20);
+    System.out.println(machineX+"ce n'est pas"+ machineY);
+     MachinePos = new Point(machineX, machineY);
+    grid[machineX][machineY] = new Cell(CellType.FACTORY);
+    
 
 }
+    
+    
+
+    
+    
+
+    
 
 
 
@@ -204,5 +213,9 @@ public class Map {
         boolean temp;
         System.out.print(x+"explique"+y);
         return (Math.abs((playerPosition.x-x))<=1&&Math.abs((playerPosition.y-y))<=1);
+    }
+
+    public Point getMachinePos() {
+        return MachinePos;
     }
 }

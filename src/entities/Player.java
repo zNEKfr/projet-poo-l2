@@ -1,6 +1,5 @@
 package entities;
 import main.Recuperable;
-import resources.*;
 
 
 public class Player {
@@ -59,8 +58,11 @@ public class Player {
         upXp(30);
     }
 
-    public void addInventory(Resource res){
+    public void addInventory(Recuperable res){
         inventaire.addInventory(res);
+    }
+    public boolean enleverInventory(Recuperable res){
+        return inventaire.enleverInventory(res);
     }
 
     public Recuperable[] getInventory(){

@@ -31,6 +31,24 @@ public class Inventory {
         }
     }
 
+    public boolean enleverInventory(Recuperable resource){
+       
+
+        for (Recuperable res : this.resource) {
+            if (res.getName().equals(resource.getName())&&(res.getQuantity()-resource.getQuantity())>=0) {
+                res.setQuantity(res.getQuantity() - resource.getQuantity());
+                
+               
+                return true;
+                
+            }
+        }
+
+        return false;
+        
+
+    }
+
     public Recuperable[] getInventory() {
         Recuperable temp[] = new Recuperable[resource.size()];
         for (int i = 0; i < resource.size(); i++) {
@@ -55,29 +73,19 @@ public class Inventory {
         inventoryUpdaterThread.start();
     }
 
-    public void stopInventoryUpdater() {
-        running = false; // Arrêter le thread proprement
-        if (inventoryUpdaterThread != null) {
-            inventoryUpdaterThread.interrupt();
-        }
-    }
+    
 
     private void updateInventoryAndCraft() {
-        System.out.println("Mise à jour de l'inventaire...");
-        for (Recuperable res : resource) {
-            System.out.println(res.getName() + ": " + res.getQuantity());
-        }
 
-        System.out.println("Mise à jour des crafts disponibles...");
         updateCrafts(); // Mettre à jour les crafts disponibles
     }
 
     private void updateCrafts() {
         for (Recette recette : RecipeManager.getAllRecipes()) {
             if (new Craft().canCraft(recette)) {
-                System.out.println("Craft possible : " + recette.getResultName());
+                //System.out.println("Craft possible : " + recette.getResultName());
             } else {
-                System.out.println("Craft non disponible : " + recette.getResultName());
+                //System.out.println("Craft non disponible : " + recette.getResultName());
             }
         }
     }
@@ -105,7 +113,6 @@ public class Inventory {
 
         public boolean craft(Recette recette) {
             if (recette.isCrafting()) {
-                System.out.println("Le crafting de cette recette est déjà en cours. Veuillez patienter.");
                 return false; // Crafting en cours
             }
 
@@ -125,7 +132,6 @@ public class Inventory {
             }
 
             recette.startCrafting();
-            System.out.println("Craft lancé : " + recette.getResultName() + ". Temps estimé : " + recette.getCraftingTime() + " ms");
 
             new Thread(() -> {
                 try {

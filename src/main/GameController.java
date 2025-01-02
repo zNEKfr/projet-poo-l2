@@ -23,6 +23,7 @@ public class GameController {
     public boolean QPress;
     private Market market;
     private MarketPanel Market;
+    private Factory fact;
 
     public GameController(Map gameMap, GameView gameView, Player player) {
         
@@ -34,6 +35,7 @@ public class GameController {
         this.QPress=false;
         this.market = new Market(player); 
         this.Market=new MarketPanel(this.player, this.market);
+        this.fact=new Factory(this.player);
         gameView.setFocusable(true);
         gameView.addMouseListener(new MouseAdapter() {
             @Override
@@ -49,19 +51,30 @@ public class GameController {
     int marketX = (int) gameMap.getMarketPosition().getX();
     int marketY = (int) gameMap.getMarketPosition().getY();
 
+    int factoryX=(int) gameMap.getMachinePos().getX();
+    int factoryY=(int) gameMap.getMachinePos().getY();
+    
     // Vérifie si le joueur est adjacent au marché
     if (Math.abs(playerX - marketX) <= 1 && Math.abs(playerY - marketY) <= 1) {
         openMarketInterface(); // Le joueur est adjacent au marché, ouvre l'interface
-    } else {
+    } 
+    else if(Math.abs(playerX - factoryX) <= 1 && Math.abs(playerY - factoryY) <= 1){
+        openFactoryInterface();
+        System.out.println("ouverture de la factory");
+    }
+    else {
         // Autres actions comme déplacement ou collecte de ressources
         mouseMove(e.getX(), e.getY());
         CollectRessource(e.getX(), e.getY());
     }
                                 }
 
-                                private void openMarketInterface() {
-                                    gameView.displayMarket(market,Market); // Affiche le marché via GameView
-                                }
+    private void openMarketInterface() {
+        gameView.displayMarket(market,Market); // Affiche le marché via GameView
+            }
+    private  void openFactoryInterface(){
+        gameView.displayFactory(fact);
+    }
                                
         });
 
@@ -74,6 +87,7 @@ public class GameController {
                 handleKeyPress(e.getKeyCode());
                 AlgoDéplacement.init(gameMap);
                 inventaryKeyPress(e.getKeyCode());
+                usineKeyPress(e.getKeyCode());
             }
         });
 
@@ -196,15 +210,22 @@ public class GameController {
 
     public void inventaryKeyPress(int keyCode){
         if(!QPress&&keyCode==KeyEvent.VK_I){
+            System.out.println("on y est");
             QPress=true;
             gameView.updateInventory(QPress);
         }
-        else if (QPress&&keyCode==KeyEvent.VK_I|keyCode==KeyEvent.VK_ESCAPE) {
+        else if ((QPress&&keyCode==KeyEvent.VK_I)|keyCode==KeyEvent.VK_ESCAPE) {
             QPress=false;
             gameView.updateInventory(QPress);
         }
 
         }
+
+    public void usineKeyPress(int keyCode){
+        if(keyCode==KeyEvent.VK_ESCAPE){
+            gameView.updateUsine(false);
+        }
+    }
     }
 
 

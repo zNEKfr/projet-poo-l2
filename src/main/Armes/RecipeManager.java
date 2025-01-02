@@ -14,7 +14,7 @@ public class RecipeManager {
         Recette swordRecipe = new Recette("Épée", new Arme("Épée", 15, 1,1,150, null));
         swordRecipe.addIngredient("Iron", 5);
         swordRecipe.addIngredient("Wood", 2);
-        swordRecipe.setCraftingTime(5000); // Temps de crafting : 5 secondes
+        swordRecipe.setCraftingTime(15000); // Temps de crafting : 5 secondes
         swordRecipe.getResult().setRecette(swordRecipe);
         recipes.put("Sword", swordRecipe);
     
@@ -22,7 +22,7 @@ public class RecipeManager {
         Recette bowRecipe = new Recette("Arc", new Arme("Arc", 10, 1,1, 80,null));
         bowRecipe.addIngredient("Wood", 3);
         bowRecipe.addIngredient("Fiber", 4);
-        bowRecipe.setCraftingTime(3000); // Temps de crafting : 3 secondes
+        bowRecipe.setCraftingTime(8000); // Temps de crafting : 3 secondes
         bowRecipe.getResult().setRecette(bowRecipe);
         recipes.put("Bow", bowRecipe);
     
@@ -31,7 +31,7 @@ public class RecipeManager {
         pickaxeRecipe.addIngredient("Iron", 3);
         pickaxeRecipe.addIngredient("Wood", 2);
         pickaxeRecipe.addIngredient("Coal", 1);
-        pickaxeRecipe.setCraftingTime(7000); // Temps de crafting : 7 secondes
+        pickaxeRecipe.setCraftingTime(30000); // Temps de crafting : 7 secondes
         pickaxeRecipe.getResult().setRecette(pickaxeRecipe);
         recipes.put("Pickaxe", pickaxeRecipe);
     
@@ -39,7 +39,7 @@ public class RecipeManager {
         Recette shieldRecipe = new Recette("Bouclier", new Arme("Bouclier", 20, 1,1,250, null));
         shieldRecipe.addIngredient("Wood", 5);
         shieldRecipe.addIngredient("Iron", 2);
-        shieldRecipe.setCraftingTime(6000); // Temps de crafting : 6 secondes
+        shieldRecipe.setCraftingTime(60000); // Temps de crafting : 6 secondes
         shieldRecipe.getResult().setRecette(shieldRecipe);
         recipes.put("Shield", shieldRecipe);
     }

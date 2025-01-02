@@ -5,9 +5,9 @@ import resources.*;
 public enum CellType {
     EMPTY,       // Case vide
     PLAYER,      // Point de départ
+    FACTORY,
     MARKET,      // Marché
     RESOURCE,    // Ressource générique
-    MACHINE,     // Machine (récolteuse, usine, etc.)
     IRON,        // Fer
     WOOD,        // Bois
     COAL,        // Charbon
@@ -26,7 +26,6 @@ public enum CellType {
             case FIBER -> this.content = new Fiber(x, y);
             case WOOD -> this.content = new Wood(x, y);
             case COAL -> this.content = new Coal(x, y);
-            case MACHINE -> this.content = new Machine();
             default -> throw new UnsupportedOperationException("Ce type de cellule ne prend pas de paramètres x, y.");
         }
     }

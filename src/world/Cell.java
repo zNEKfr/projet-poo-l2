@@ -44,7 +44,7 @@ public class Cell {
                 return ImageLoader.getImage("coal"); // Image spécifique pour le charbon
             case FIBER:
                 return ImageLoader.getImage("fiber"); // Image spécifique pour les fibres
-            case MACHINE:
+            case FACTORY:
                 return ImageLoader.getImage("conveyor"); // Image pour une machine
             default:
                 return null; // Aucun type correspondant

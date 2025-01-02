@@ -17,7 +17,7 @@ public class Wood extends Resource {
     }
 
     public Wood(int quantity){
-        super("Wood", quantity);
+        super("Wood", quantity,5);
     }
 
     public Wood createCopy(){
