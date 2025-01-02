@@ -1,0 +1,35 @@
+[33m5ffc6f9[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;31morigin/9-mettre-en-place-le-systeme-d-usine[m[33m)[m Merge branch 'market' into 'main'
+[33m3352cd5[m Update Map.java
+[33ma2e7055[m Beaucoup de modifications concernant le code, création d'une classe MarketPanel pour rendre le code plus leger, la vente des armes est maintenant fonctionnel
+[33m7ed5e1a[m ajout dans l'inventaire et ajout d'un temps avant de recevoir l'objet
+[33m1b3cf81[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmarket[m[33m, [m[1;31morigin/market[m[33m)[m implémentation du marché
+[33mf07ed2d[m[33m ([m[1;32mmain[m[33m)[m Merge branch '6-mise-en-place-de-l-inventaire' into 'main'
+[33me802848[m Le craft est en marche
+[33m0b3056f[m Ajout de la partie craft fonctionnel il faut maintenant ajouter les Armes dans l'inventaire
+[33m8d831a8[m inventaire propre et optimisé, il y a une classe recuperable plus generique qui servira à tout ce qui peut etre mis dans l'inventairz
+[33ma396647[m Affichage de l'inventaire ok mais pas esthetique
+[33meab06cf[m La partie controleur de l'ajout de ressource est fonctionnel, il manque la partie visuel
+[33m5f8b024[m Merge branch 'Recolte' into 'main'
+[33m429eea4[m[33m ([m[1;31morigin/Recolte[m[33m)[m Le message affiché maintenant est le bon.
+[33mc7f58c5[m nouvelle version de la récuperation des ressources, il y a un message de la quantité prise, sans bug !!!!
+[33me70d628[m Condensation et generisation du code
+[33maa4c290[m Fonctionnel pour toutes les ressources.
+[33mc0f664b[m La récolte fonctionne pour l'instant pour le bois mais il y a un bug quand on récolte les deux ressources de bois la quantité se met à 0
+[33md20daba[m Nouveauté concernant le code, le market est  sur les bords. Les ressources ont maintenant chacun une classe et il y a un lien entre le contenu des cellules et leur type
+[33mcccc4a9[m[33m ([m[1;31morigin/5-recolte-de-ressource[m[33m)[m Merge branch 'MoveMouse' into 'main'
+[33m6a78e54[m Les conflits entre mouse déplacement et dev ont été regler
+[33m4ac869e[m Merge branch 'main' into 'MoveMouse'
+[33mf6f1e9a[m Le personnage se déplace bien jusqu'à la position mais ce n'est pas le plus court chemin
+[33m2ecaa2b[m quelquse réglages de bug notamment sur les cliques de souris
+[33me696f22[m Déplacement avec la souris qui est entrain d'être mis en place, il y a des bugs de reccursivité et de pointeur.
+[33m1280d40[m[33m ([m[1;31morigin/dev[m[33m)[m Merge branch 'feature/moveplayer' into 'dev'
+[33me227de6[m contrôle du personnage avec les images
+[33m18e40e3[m Les images ne chargent pas mais on peut déplacer le joueur avec les touches du clavier
+[33me960647[m[33m ([m[1;31morigin/2-deplacement-du-joueur[m[33m)[m Ajout des dossiers et fichiers nécessaires + modifications de la méthode generateMap
+[33m633e986[m Ajout de la machine sur la carte
+[33m31e1110[m[33m ([m[1;31morigin/feature/map-display[m[33m)[m Ajout des images et modifications des classes pour l'affichage de la carte
+[33mc99d9d6[m Algorithme du chemin le plus court
+[33ma7e5feb[m Initialisation de la structure du projet
+[33md83920b[m changement de nom, cette classe servira au fichier de base
+[33m7a14ed3[m création du fichier qui servira à l'implémentation du plus court chemin avec des obstacles
+[33m234c681[m Initial commit

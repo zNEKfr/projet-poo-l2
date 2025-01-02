@@ -36,7 +36,28 @@ private void initializePrices() {
     machinePrices.put("Factory Fragile", 120);  // Factory moins chère mais fragile
     machinePrices.put("Factory Polyvalente", 300); // Factory configurable
 }
+public boolean buyMachine(String machineName, Player player) {
+    int price = getMachinePrice(machineName);
+    if (player.getMoney() < price) {
+        System.out.println("Pas assez d'argent pour acheter : " + machineName);
+        return false;
+    }
 
+    // Déduire l'argent
+    player.addMoney(-price);
+
+    // Créer et ajouter la machine ou la récolteuse
+    if (machineName.contains("Harvester")) {
+        Harvester harvester = new Harvester(machineName);
+        player.getInventoryObject().addHarvester(harvester); 
+    } else {
+        Machine machine = new Machine(machineName);
+        player.getInventoryObject().addMachine(machine);
+    }
+
+    System.out.println("Achat réussi : " + machineName);
+    return true;
+}
 
     // Obtenir le prix d'une ressource
     public int getResourcePrice(Recuperable resource) {

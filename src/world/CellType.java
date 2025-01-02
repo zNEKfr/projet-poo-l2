@@ -11,7 +11,8 @@ public enum CellType {
     IRON,        // Fer
     WOOD,        // Bois
     COAL,        // Charbon
-    FIBER;       // Fibres végétales
+    FIBER,     // Fibres végétales
+    HARVESTER;   // Récolteuse
 
     private Object content;
 
@@ -27,7 +28,22 @@ public enum CellType {
             case WOOD -> this.content = new Wood(x, y);
             case COAL -> this.content = new Coal(x, y);
             case MACHINE -> this.content = new Machine();
+            case HARVESTER -> this.content = new Harvester(); // Création d'une récolteuse
             default -> throw new UnsupportedOperationException("Ce type de cellule ne prend pas de paramètres x, y.");
+        }
+    }
+
+     /**
+     * Initialise le contenu d'une cellule de type MACHINE ou HARVESTER avec un nom.
+     * @param machineName Le nom de la machine ou récolteuse
+     */
+    public void createMachine(String machineName) {
+        if (this == MACHINE) {
+            this.content = new Machine(machineName); // Associe une machine avec le nom
+        } else if (this == HARVESTER) {
+            this.content = new Harvester(machineName); // Associe une récolteuse avec le nom
+        } else {
+            throw new UnsupportedOperationException("Cette méthode est réservée à MACHINE ou HARVESTER.");
         }
     }
 

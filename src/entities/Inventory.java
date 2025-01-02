@@ -1,6 +1,8 @@
 package entities;
 
 import java.util.ArrayList;
+import java.util.List;
+
 import main.Armes.Recette;
 import main.Armes.RecipeManager;
 import main.Recuperable;
@@ -10,11 +12,39 @@ public class Inventory {
     private ArrayList<Recuperable> resource;
     private Thread inventoryUpdaterThread; // Thread pour la mise à jour
     private volatile boolean running; // Contrôle pour arrêter le thread si nécessaire
+    private List<Harvester> harvesters;  // Liste des récolteuses
+    private List<Machine> machines;      // Liste des machines
 
     public Inventory() {
         resource = new ArrayList<>();
         startInventoryUpdater(); // Lancer le thread au démarrage
+        harvesters = new ArrayList<>();
+        machines = new ArrayList<>();
     }
+
+    // Méthode pour ajouter une machine
+    public void addMachine(Machine machine) {
+        machines.add(machine);
+    }
+
+    // Méthode pour ajouter une récolteuse
+    public void addHarvester(Harvester harvester) {
+        harvesters.add(harvester);
+    }
+
+    // Méthode pour obtenir la liste des machines
+    public List<Machine> getMachines() {
+        return machines;
+    }
+
+    // Méthode pour obtenir la liste des récolteuses
+    public List<Harvester> getHarvesters() {
+        return harvesters;
+    }
+
+
+
+   
 
     public void addInventory(Recuperable resource) {
         boolean find = false;

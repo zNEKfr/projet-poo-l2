@@ -90,15 +90,13 @@ public class MarketPanel extends JPanel{
         for (java.util.Map.Entry<String, Integer> entry : this.market.getMachinePrices().entrySet()) {
             String machineName = entry.getKey();
             int price = entry.getValue();
-    
+        
             JLabel machineLabel = new JLabel(machineName + " - " + price + " pièces");
-            machineLabel.setToolTipText(getMachineDescription(machineName)); // Ajoute une description
             JButton buyButton = new JButton("Acheter");
-            
+        
             buyButton.addActionListener(e -> {
-                if (this.market.buyMachine(machineName, this.player.getMoney())) {
-                    this.player.addMoney(-price); // Déduit le prix du joueur
-                    moneyLabel.setText("Argent : " + player.getMoney() + " pièces"); // Met à jour l'argent
+                if (market.buyMachine(machineName, player)) {
+                    moneyLabel.setText("Argent : " + player.getMoney() + " pièces");
                     JOptionPane.showMessageDialog(marketFrame, "Vous avez acheté : " + machineName);
                 } else {
                     JOptionPane.showMessageDialog(marketFrame, "Pas assez d'argent !");

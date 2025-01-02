@@ -1,4 +1,7 @@
 package entities;
+import java.util.ArrayList;
+import java.util.List;
+
 import main.Recuperable;
 import resources.*;
 
@@ -14,8 +17,13 @@ public class Player {
     private double maxeat;
     private double eat;
     private int argent;
+    private List<Machine> machines; // Liste pour stocker les machines
+    private List<Harvester> harvesters;
+  
 
     public Player(String name){
+        this.machines = new ArrayList<>();
+        this.harvesters = new ArrayList<>();
         this.name=name;
         this.level=1;
         this.xp=0;
@@ -25,7 +33,35 @@ public class Player {
         this.eat=5;
         this.argent=0;
     }
+    public void addMachineToInventory(Machine machine) {
+        inventaire.addMachine(machine);
+    }
+    // Méthode pour ajouter une récolteuse
+    public void addHarvesterToInventory(Harvester harvester) {
+        inventaire.addHarvester(harvester);
+    }
+    public List<Machine> getMachines() {
+        return inventaire.getMachines();
+    }
+    
+    public List<Harvester> getHarvesters() {
+        return inventaire.getHarvesters();
+    }
+    
 
+    public Inventory getInventoryObject() {
+        return inventaire;
+    }
+   // Supprime une machine de l'inventaire
+public void removeMachine(Machine machine) {
+    machines.remove(machine);
+}
+
+// Supprime une récolteuse de l'inventaire
+public void removeHarvester(Harvester harvester) {
+    harvesters.remove(harvester);
+}
+   
     private int money;
 
     public int getMoney() {
@@ -63,6 +99,7 @@ public class Player {
         inventaire.addInventory(res);
     }
 
+    
     public Recuperable[] getInventory(){
         return inventaire.getInventory();
     }

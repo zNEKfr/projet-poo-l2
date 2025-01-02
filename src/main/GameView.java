@@ -2,12 +2,13 @@ package main;
 
 import entities.*;
 import java.awt.*;
+import java.awt.event.*;
 import javax.swing.*;
 import main.utils.ImageLoader;
 import resources.*;
 import world.Cell;
-import world.Map; 
-
+import world.CellType;
+import world.Map;
 public class GameView extends JPanel {
     private Map gameMap;
     private int cellSize = 32;
@@ -39,7 +40,7 @@ public class GameView extends JPanel {
         setLayout(new GridBagLayout());
 
         // Créer InventoryPanel et définir ses dimensions
-        inventoryPanel = new InventoryPanel(player);
+        inventoryPanel = new InventoryPanel(player,this);
         inventoryPanel.setPreferredSize(new Dimension(400, 400)); // Taille préférée de l'inventaire
         inventoryPanel.setBackground(Color.GRAY); // Fond gris
 
@@ -69,8 +70,8 @@ public class GameView extends JPanel {
                 }
             }
         }).start();
-
-
+        
+       
 
         
     }
@@ -80,6 +81,8 @@ public class GameView extends JPanel {
         Market.displayMarket(player1, market);
         Market.setVisible(true);
     }
+
+    
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -151,8 +154,122 @@ public class GameView extends JPanel {
     public void updateMarket(boolean state){
 
     }
-
     
+
+
+    public void displayPlacementInterface(Player player, Object machine) {
+    JFrame placementFrame = new JFrame("Placement d'objet");
+    placementFrame.setSize(400, 400);
+    placementFrame.setLayout(new BorderLayout());
+
+    JLabel instructionLabel = new JLabel("Cliquez sur une case valide pour placer l'objet.", SwingConstants.CENTER);
+    placementFrame.add(instructionLabel, BorderLayout.NORTH);
+
+    JPanel mapPanel = new JPanel(new GridLayout(gameMap.getHeight(), gameMap.getWidth()));
+
+    for (int y = 0; y < gameMap.getHeight(); y++) {
+        for (int x = 0; x < gameMap.getWidth(); x++) {
+            JButton cellButton = new JButton();
+            Cell cell = gameMap.getCell(x, y);
+
+            if (cell != null) {
+                // Définir l'apparence du bouton en fonction de l'image de la cellule
+                ImageIcon icon = new ImageIcon(cell.getImage());
+                cellButton.setIcon(icon);
+                cellButton.setEnabled(canPlace(machine, x, y)); // Activer seulement si le placement est valide
+            }
+
+            int finalX = x;
+            int finalY = y;
+
+            // Ajout de l'action au clic sur le bouton
+            cellButton.addActionListener(e -> {
+                placeMachine(player, machine, finalX, finalY);
+                placementFrame.dispose(); // Fermer la fenêtre de placement après l'action
+                repaint(); // Mettre à jour la vue
+            });
+
+            mapPanel.add(cellButton);
+        }
+    }
+
+    placementFrame.add(mapPanel, BorderLayout.CENTER);
+     placementFrame.addWindowListener(new java.awt.event.WindowAdapter() {
+        @Override
+        public void windowClosed(java.awt.event.WindowEvent e) {
+            // Réactiver l'inventaire après fermeture de la fenêtre de placement
+            updateInventory(true);
+        }
+    });
+    placementFrame.setVisible(true);
+}
+
+/**
+ * Vérifie si un objet peut être placé sur une case donnée.
+ */
+private boolean canPlace(Object machine, int x, int y) {
+    Cell cell = gameMap.getCell(x, y);
+
+    if (cell == null || cell.getType() != CellType.EMPTY) {
+        return false; // La case doit être vide
+    }
+
+    if (machine instanceof Harvester) {
+        // Une récolteuse doit être adjacente à une ressource
+        return isAdjacentToResource(x, y);
+    } else if (machine instanceof Machine) {
+        // Une machine peut être placée sur n'importe quelle case vide
+        return true;
+    }
+
+    return false;
+}
+
+/**
+ * Vérifie si une case est adjacente à une ressource.
+ */
+private boolean isAdjacentToResource(int x, int y) {
+    int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+
+    for (int[] dir : directions) {
+        int nx = x + dir[0];
+        int ny = y + dir[1];
+
+        if (gameMap.isWithinBounds(nx, ny)) {
+            Cell adjacentCell = gameMap.getCell(nx, ny);
+            if (adjacentCell != null && adjacentCell.getType().isResource()) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+/**
+ * Place une machine ou une récolteuse sur la carte.
+ */
+private void placeMachine(Player player, Object machine, int x, int y) {
+    Cell cell = gameMap.getCell(x, y);
+
+    if (machine instanceof Harvester) {
+        cell.setType(CellType.HARVESTER);
+        cell.setContent(machine);
+        player.removeHarvester((Harvester) machine); // Supprime la récolteuse
+        System.out.println("Récolteuse placée en (" + x + ", " + y + ")");
+    } else if (machine instanceof Machine) {
+        cell.setType(CellType.MACHINE);
+        cell.setContent(machine);
+        player.removeMachine((Machine) machine); // Supprime la machine
+        System.out.println("Machine placée en (" + x + ", " + y + ")");
+    }
+
+    // Rafraîchir l'inventaire après le placement
+    GameView gameView = this; // Obtenir la référence à GameView
+    gameView.updateInventory(true);
+}
+
+
 
     /**
      * Régénère les ressources sur la carte.

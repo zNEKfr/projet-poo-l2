@@ -6,16 +6,19 @@ import java.util.Map;
 import javax.swing.*;
 import main.Armes.Recette;
 import main.Armes.RecipeManager;
+import main.utils.ImageLoader;
+import main.GameView;
 import main.Recuperable;
 
 public class InventoryPanel extends JPanel {
     private Player player;
     private JPanel inventorySection;
     private JPanel craftSection;
+    private GameView gameView;
 
-    public InventoryPanel(Player player) {
+    public InventoryPanel(Player player, GameView gameView) {
         this.player = player;
-
+        this.gameView=gameView;
         // Définit un BorderLayout pour le panneau principal
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(600, 600));        
@@ -115,7 +118,88 @@ public class InventoryPanel extends JPanel {
             inventorySection.add(quantityLabel);   // Colonne 2
             inventorySection.add(imageLabel);      // Colonne 3
         }
+        // Ajouter les machines à l'inventaire
+    // Ajouter les machines à l'inventaire
+    for (Machine machine : player.getMachines()) {
+        System.out.println("Machine trouvée : " + machine.getName());
+        JPanel machinePanel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5); // Marges autour des composants
+    
+        // Ajouter le nom de la machine
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        JLabel nameLabel = new JLabel(machine.getName(), SwingConstants.CENTER);
+        machinePanel.add(nameLabel, gbc);
+    
+        // Ajouter la quantité
+        gbc.gridx = 1;
+        JLabel quantityLabel = new JLabel("1", SwingConstants.CENTER);
+        machinePanel.add(quantityLabel, gbc);
+    
+        // Ajouter l'image
+        gbc.gridx = 2;
+        ImageIcon icon = resizeImageIcon(ImageLoader.getImage("conveyor"), 60, 60);
+        JLabel imageLabel = new JLabel(icon, SwingConstants.CENTER);
+        machinePanel.add(imageLabel, gbc);
+    
+        // Ajouter le bouton "Placer"
+        gbc.gridx = 3;
+        JButton placeButton = new JButton("Placer");
+        placeButton.setPreferredSize(new Dimension(80, 30)); // Taille fixe du bouton
+        placeButton.addActionListener(e -> {
+            System.out.println("Placer machine : " + machine.getName());
+            gameView.displayPlacementInterface(player, machine);
+        });
+        machinePanel.add(placeButton, gbc);
 
+        inventorySection.add(nameLabel);
+        inventorySection.add(quantityLabel);
+        inventorySection.add(imageLabel);
+        inventorySection.add(placeButton);
+    }
+
+    // Ajouter les récolteuses à l'inventaire
+    for (Harvester harvester : player.getHarvesters()) {
+        System.out.println("Harvester trouvé : " + harvester.getName());
+        JPanel harvesterPanel = new JPanel(new GridBagLayout());
+    GridBagConstraints gbc = new GridBagConstraints();
+    gbc.insets = new Insets(5, 5, 5, 5); // Marges autour des composants
+
+    // Ajouter le nom de la récolteuse
+    gbc.gridx = 0;
+    gbc.gridy = 0;
+    gbc.anchor = GridBagConstraints.CENTER;
+    JLabel nameLabel = new JLabel(harvester.getName(), SwingConstants.CENTER);
+    harvesterPanel.add(nameLabel, gbc);
+
+    // Ajouter la quantité (fixée à 1 pour une récolteuse individuelle)
+    gbc.gridx = 1;
+    JLabel quantityLabel = new JLabel("1", SwingConstants.CENTER);
+    harvesterPanel.add(quantityLabel, gbc);
+
+    // Ajouter l'image
+    gbc.gridx = 2;
+    ImageIcon icon = resizeImageIcon(ImageLoader.getImage("harvester"), 60, 60); // Image de récolteuse
+    JLabel imageLabel = new JLabel(icon, SwingConstants.CENTER);
+    harvesterPanel.add(imageLabel, gbc);
+
+    // Ajouter le bouton "Placer"
+    gbc.gridx = 3;
+    JButton placeButton = new JButton("Placer");
+    placeButton.setPreferredSize(new Dimension(80, 30)); // Taille fixe du bouton
+    placeButton.addActionListener(e -> {
+        System.out.println("Placer récolteuse : " + harvester.getName());
+        gameView.displayPlacementInterface(player, harvester);
+    });
+    harvesterPanel.add(placeButton, gbc);
+
+        inventorySection.add(nameLabel);
+        inventorySection.add(quantityLabel);
+        inventorySection.add(imageLabel);
+        inventorySection.add(placeButton);
+    }
         inventorySection.revalidate(); // Réorganise les composants
         inventorySection.repaint();    // Redessine le panneau
         updateCraft();

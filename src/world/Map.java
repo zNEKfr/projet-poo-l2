@@ -2,6 +2,9 @@ package world;
 
 import java.awt.Point;
 import java.util.Random;
+
+import entities.Harvester;
+import entities.Machine;
 import resources.Coal;
 import resources.Fiber;
 import resources.Iron;
@@ -205,4 +208,44 @@ public class Map {
         System.out.print(x+"explique"+y);
         return (Math.abs((playerPosition.x-x))<=1&&Math.abs((playerPosition.y-y))<=1);
     }
+     /**
+     * Vérifie si les coordonnées sont dans les limites de la carte.
+     */
+    public boolean isWithinBounds(int x, int y) {
+        return x >= 0 && x < width && y >= 0 && y < height;
+    }
+    public boolean canPlaceHarvester(int x, int y) {
+    if (!isWithinBounds(x, y)) return false;
+    Cell cell = getCell(x, y);
+    if (cell.getType() != CellType.EMPTY) return false;
+
+    // Vérifie si la cellule est adjacente à une ressource
+    for (int dx = -1; dx <= 1; dx++) {
+        for (int dy = -1; dy <= 1; dy++) {
+            if (dx == 0 && dy == 0) continue;
+            int nx = x + dx, ny = y + dy;
+            if (isWithinBounds(nx, ny)) {
+                Cell adjacentCell = getCell(nx, ny);
+                if (adjacentCell.getType().isResource()) return true;
+            }
+        }
+    }
+    return false;
+}
+
+public boolean canPlaceMachine(int x, int y) {
+    return isWithinBounds(x, y) && getCell(x, y).getType() == CellType.EMPTY;
+}
+
+public void placeHarvester(int x, int y, Harvester harvester) {
+    getCell(x, y).setType(CellType.HARVESTER);
+    getCell(x, y).setContent(harvester);
+}
+
+public void placeMachine(int x, int y, Machine machine) {
+    getCell(x, y).setType(CellType.MACHINE);
+    getCell(x, y).setContent(machine);
+}
+
+  
 }
