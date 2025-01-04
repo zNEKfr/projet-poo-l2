@@ -35,7 +35,7 @@ public class GameController {
         this.QPress=false;
         this.market = new Market(player); 
         this.Market=new MarketPanel(this.player, this.market);
-        this.fact=new Factory(this.player);
+        this.fact=new Factory("Usine",1,this.player);
         gameView.setFocusable(true);
         gameView.addMouseListener(new MouseAdapter() {
             @Override

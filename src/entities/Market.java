@@ -70,6 +70,17 @@ public boolean buyMachine(String machineName, int playerMoney) {
     return playerMoney >= price; // Retourne true si le joueur a assez d'argent
 }
 
+public void transaction(String nameUsine){
+    if(nameUsine.equals("Factory Fragile")){
+        Factory a =new Factory(nameUsine,1,this.player);
+        this.player.addInventory(a);
+    }
+    else if(nameUsine.equals("Factory Polyvalente")){
+        Factory b =new Factory(nameUsine,1,this.player);
+        this.player.addInventory(b);
+    }
+    
+}
 
 
 }

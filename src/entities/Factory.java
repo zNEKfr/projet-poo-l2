@@ -1,17 +1,28 @@
 package entities;
 
+import java.awt.Image;
 import main.Armes.Recette;
 import main.Recuperable;
+import main.utils.ImageLoader;
 
 public class Factory extends Machine {
     private Recette currentRecipe; // Recette actuellement configurée
     private boolean isCrafting; // Indique si le crafting est en cours
     private final Inventory factoryInventory; // Inventaire interne de la Factory
+     private Image convoyer = ImageLoader.getImage("conveyor");
 
-    public Factory(Player player) {
-        super(player);
+    public Factory(String name,int quantity,Player player) {
+        super(name,quantity,player);
         this.factoryInventory = new Inventory(); // Utilisation de la classe Inventory
         this.isCrafting = false;
+    }
+
+    public Image getImage(){
+        return convoyer;
+    } 
+
+    public Factory createCopy(){
+        return new Factory("Factory" ,super.getQuantity(),super.getPlayer());
     }
 
     // Ajouter une ressource à l'inventaire de la Factory
@@ -62,6 +73,7 @@ public class Factory extends Machine {
             while (isCrafting) {
                 try {
                     if (canCraft()) {
+                        consumeIngredients();
                         craftOnce();
                     } else {
                         System.out.println("Ingrédients insuffisants pour continuer le crafting.");
@@ -74,15 +86,33 @@ public class Factory extends Machine {
         }).start();
     }
 
-    // Vérifier si la recette peut être craftée
+    // Vérifier si la recette peut être craftée (sans consommer les ressources)
     private boolean canCraft() {
         for (String ingredient : currentRecipe.getIngredients().keySet()) {
             int requiredQuantity = currentRecipe.getIngredients().get(ingredient);
-            if (!removeFromInventory(ingredient, requiredQuantity)) {
-                return false;
+            if (!hasSufficientResource(ingredient, requiredQuantity)) {
+                return false; // Au moins un ingrédient est insuffisant
             }
         }
-        return true;
+        return true; // Tous les ingrédients sont suffisants
+    }
+
+    // Vérifier la disponibilité d'une ressource sans la consommer
+    private boolean hasSufficientResource(String resourceName, int quantity) {
+        for (Recuperable item : factoryInventory.getInventory()) {
+            if (item.getName().equals(resourceName) && item.getQuantity() >= quantity) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Consommer les ressources nécessaires pour la recette
+    private void consumeIngredients() {
+        for (String ingredient : currentRecipe.getIngredients().keySet()) {
+            int requiredQuantity = currentRecipe.getIngredients().get(ingredient);
+            removeFromInventory(ingredient, requiredQuantity);
+        }
     }
 
     // Effectuer un crafting unique

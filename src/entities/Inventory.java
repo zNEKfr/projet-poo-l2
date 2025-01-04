@@ -27,6 +27,7 @@ public class Inventory {
             }
         }
         if (!find) {
+            System.out.println(resource.getName());
             this.resource.add(resource.createCopy());
         }
     }
@@ -97,7 +98,9 @@ public class Inventory {
                 int requiredQuantity = recette.getIngredients().get(ingredientName);
 
                 boolean found = false;
+                
                 for (Recuperable item : resource) {
+                   System.err.println(item.getName());
                     if (item.getName().equals(ingredientName) && item.getQuantity() >= requiredQuantity) {
                         found = true;
                         break;

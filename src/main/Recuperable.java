@@ -27,7 +27,7 @@ public abstract class Recuperable {
     }
 
     public String getName() { // Fournit un getter concret pour accéder au nom
-        return name;
+        return this.name;
     }
 
     public void setName(String name) {

@@ -3,15 +3,14 @@ package entities;
 import main.Armes.Recette;
 import main.Recuperable;
 
-public abstract class Machine {
+public abstract class Machine extends Recuperable{
     private int posX;
     private int posY;
-    private String name;
     private Inventory inventaire;
     protected Player player; // Protégé pour les sous-classes
 
-    public Machine( Player player) {
-       
+    public Machine(String name,int quantity,Player player) {
+       super(name,quantity);
         this.inventaire = new Inventory();
         this.player = player;
     }
@@ -26,7 +25,7 @@ public abstract class Machine {
     }
 
     public String getName() {
-        return name;
+        return super.getName();
     }
 
     public Inventory getInventaire() {

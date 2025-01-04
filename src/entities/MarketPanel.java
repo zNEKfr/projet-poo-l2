@@ -99,6 +99,8 @@ public class MarketPanel extends JPanel{
                 if (this.market.buyMachine(machineName, this.player.getMoney())) {
                     this.player.addMoney(-price); // Déduit le prix du joueur
                     moneyLabel.setText("Argent : " + player.getMoney() + " pièces"); // Met à jour l'argent
+                    System.out.println(machineName);
+                    this.market.transaction(machineName);
                     JOptionPane.showMessageDialog(marketFrame, "Vous avez acheté : " + machineName);
                 } else {
                     JOptionPane.showMessageDialog(marketFrame, "Pas assez d'argent !");
