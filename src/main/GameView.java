@@ -80,7 +80,7 @@ public class GameView extends JPanel {
 
 
     public void displayMarket(Market market,MarketPanel Market){
-        Market.displayMarket(player1, market);
+        Market.displayMarket();
         Market.setVisible(true);
     }
 

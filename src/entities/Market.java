@@ -5,38 +5,25 @@ import java.util.Map;
 import main.Recuperable;
 
 public class Market {
-    private Map<String, Integer> RecuperablePrices; // Prix des ressources
-    private Map<String, Integer> machinePrices;  // Prix des machines
-    Player player;
-
+    private Map<String, Integer> machinePrices; // Prix des machines
+    private Player player;
 
     public Market(Player player) {
-        RecuperablePrices = new HashMap<>();
-        machinePrices = new HashMap<>();
+        this.player = player;
+        this.machinePrices = new HashMap<>();
         initializePrices();
-        
-        this.player=player;
-
     }
 
-    // Initialiser les prix des ressources et des machines
-   // Ajoute une liste pour les variantes de machines
-private void initializePrices() {
-    RecuperablePrices.put("Iron", 10);
-    RecuperablePrices.put("Wood", 5);
-    RecuperablePrices.put("Coal", 8);
-    RecuperablePrices.put("Fiber", 12);
-
-    machinePrices.put("Harvester", 100);
-    machinePrices.put("Factory", 150);
-
-    // Ajoute les variantes
-    machinePrices.put("Harvester XL", 200);  // Harvester avec grande capacité
-    machinePrices.put("Harvester Rapide", 250); // Harvester rapide
-    machinePrices.put("Factory Fragile", 120);  // Factory moins chère mais fragile
-    machinePrices.put("Factory Polyvalente", 300); // Factory configurable
-}
-
+    // Initialiser les prix des machines
+    private void initializePrices() {
+        // Prix des machines de base et variantes
+        machinePrices.put("Harvester", 100);
+        machinePrices.put("Factory", 150);
+        machinePrices.put("Harvester XL", 200); 
+        machinePrices.put("Harvester Rapide", 250); 
+        machinePrices.put("Factory Fragile", 120); 
+        machinePrices.put("Factory Polyvalente", 300);
+    }
 
     // Obtenir le prix d'une ressource
     public int getResourcePrice(Recuperable resource) {
@@ -48,40 +35,34 @@ private void initializePrices() {
         return machinePrices.getOrDefault(machineName, 0);
     }
 
-    public Map<String, Integer> getResourcePrices() {
-        return RecuperablePrices;
-    }
-
     public Map<String, Integer> getMachinePrices() {
         return machinePrices;
     }
+
     // Méthode pour vendre une ressource
-public int sellResource(Recuperable resource, int quantity, int availableQuantity) {
-    if (quantity <= 0 || quantity > availableQuantity) {
-        return 0; // Transaction invalide
+    public int sellResource(Recuperable resource, int quantity) {
+        if (quantity <= 0 || quantity > resource.getQuantity()) {
+            throw new IllegalArgumentException("Quantité invalide.");
+        }
+        return getResourcePrice(resource) * quantity;
     }
-    int pricePerUnit = getResourcePrice(resource);
-    return pricePerUnit * quantity; // Montant gagné
-}
 
-// Méthode pour acheter une machine
-public boolean buyMachine(String machineName, int playerMoney) {
-    int price = getMachinePrice(machineName);
-    return playerMoney >= price; // Retourne true si le joueur a assez d'argent
-}
-
-public void transaction(String nameUsine){
-    if(nameUsine.equals("Factory Fragile")){
-        Factory a =new Factory(nameUsine,1,this.player);
-        this.player.addInventory(a);
+    // Méthode pour vérifier l'achat d'une machine
+    public boolean canBuyMachine(String machineName, int playerMoney) {
+        int price = getMachinePrice(machineName);
+        return playerMoney >= price;
     }
-    else if(nameUsine.equals("Factory Polyvalente")){
-        Factory b =new Factory(nameUsine,1,this.player);
-        this.player.addInventory(b);
+
+    // Méthode pour effectuer une transaction et ajouter la machine au joueur
+    public void transaction(String machineName) {
+        Factory factory;
+        switch (machineName) {
+            case "Factory Fragile" -> factory = new Factory(machineName, 1, player, MachineFeature.FRAGILE);
+            case "Factory Polyvalente" -> factory = new Factory(machineName, 1, player, MachineFeature.POLYVALENTE);
+            case "Harvester XL" -> factory = new Factory(machineName, 1, player, MachineFeature.XL);
+            case "Harvester Rapide" -> factory = new Factory(machineName, 1, player, MachineFeature.RAPIDE);
+            default -> factory = new Factory(machineName, 1, player);
+        }
+        player.addInventory(factory);
     }
-    
 }
-
-
-}
-
