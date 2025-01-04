@@ -53,15 +53,15 @@ public class GameController {
 
     int factoryX=(int) gameMap.getMachinePos().getX();
     int factoryY=(int) gameMap.getMachinePos().getY();
+    Factory clickedFactory = gameMap.getFactoryAtPosition(cellX, cellY);
     
     // Vérifie si le joueur est adjacent au marché
     if (Math.abs(playerX - marketX) <= 1 && Math.abs(playerY - marketY) <= 1) {
         openMarketInterface(); // Le joueur est adjacent au marché, ouvre l'interface
     } 
-    else if(Math.abs(playerX - factoryX) <= 1 && Math.abs(playerY - factoryY) <= 1){
-        openFactoryInterface();
-        System.out.println("ouverture de la factory");
-    }
+    if (clickedFactory != null && Math.abs(playerX - cellX) <= 1 && Math.abs(playerY - cellY) <= 1) {
+        openFactoryInterface(clickedFactory); // Ouvrir l'interface pour cette Factory
+    } 
     else {
         // Autres actions comme déplacement ou collecte de ressources
         mouseMove(e.getX(), e.getY());
@@ -72,9 +72,7 @@ public class GameController {
     private void openMarketInterface() {
         gameView.displayMarket(market,Market); // Affiche le marché via GameView
             }
-    private  void openFactoryInterface(){
-        gameView.displayFactory(fact);
-    }
+    
                                
         });
 
@@ -104,6 +102,10 @@ public class GameController {
         }
             
         );
+    }
+
+    private void openFactoryInterface(Factory factory) {
+        gameView.displayFactory(factory); // Transmettre la Factory à afficher
     }
 
 

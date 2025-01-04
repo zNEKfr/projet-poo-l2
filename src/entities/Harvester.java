@@ -1,6 +1,6 @@
 package entities;
 
-public class Harvester {
+public class Harvester extends Machine {
     int size;
     
 }

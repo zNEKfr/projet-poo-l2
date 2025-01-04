@@ -4,18 +4,19 @@ import java.awt.*;
 import java.util.List;
 import java.util.Map;
 import javax.swing.*;
+import main.*;
 import main.Armes.Recette;
 import main.Armes.RecipeManager;
-import main.Recuperable;
 
 public class InventoryPanel extends JPanel {
     private Player player;
     private JPanel inventorySection;
     private JPanel craftSection;
+    GameView gameView;
 
-    public InventoryPanel(Player player) {
+    public InventoryPanel(Player player, GameView gameView) {
         this.player = player;
-
+        this.gameView=gameView;
         // Définit un BorderLayout pour le panneau principal
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(600, 600));        
@@ -70,7 +71,7 @@ public class InventoryPanel extends JPanel {
      * Crée la section pour l'inventaire.
      */
     private JPanel createInventorySection() {
-        JPanel inventoryPanel = new JPanel(new GridLayout(0, 3, 10, 10)); // Grille dynamique
+        JPanel inventoryPanel = new JPanel(new GridLayout(0, 4, 10, 10)); // Grille dynamique
         inventoryPanel.setBackground(Color.LIGHT_GRAY);
         return inventoryPanel;
     }
@@ -109,11 +110,21 @@ public class InventoryPanel extends JPanel {
             // Colonne 3 : Image redimensionnée
             ImageIcon icon = resizeImageIcon(resource.getImage(), 60, 60);
             JLabel imageLabel = new JLabel(icon, SwingConstants.CENTER);
+            
 
             // Ajouter les composants à la grille
             inventorySection.add(nameLabel);       // Colonne 1
             inventorySection.add(quantityLabel);   // Colonne 2
             inventorySection.add(imageLabel);      // Colonne 3
+
+            if (resource instanceof Machine machine) {
+                JButton placeButton = new JButton("Poser");
+                placeButton.addActionListener(e -> gameView.displayPlacementInterface(player, machine));
+                inventorySection.add(placeButton);
+            } else {
+                inventorySection.add(new JLabel()); // Place-holder pour alignement
+            }
+            
         }
 
         inventorySection.revalidate(); // Réorganise les composants
@@ -176,3 +187,4 @@ public class InventoryPanel extends JPanel {
     }
     
 }
+

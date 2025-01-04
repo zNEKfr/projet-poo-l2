@@ -1,5 +1,6 @@
 package world;
 
+import entities.Factory;
 import java.awt.Point;
 import java.util.Random;
 import resources.Coal;
@@ -154,6 +155,8 @@ public class Map {
         System.out.println("Ressource placée : " + resource.getClass().getSimpleName() + " à (" + resourceX + ", " + resourceY + ")");
     }
 
+    
+
    
     
     //Étape 6 : Placer une machine (MACHINE)
@@ -169,16 +172,6 @@ public class Map {
     
 
 }
-    
-    
-
-    
-    
-
-    
-
-
-
     // Obtenir une case
     public Cell getCell(int x, int y) {
         if (x >= 0 && x < width && y >= 0 && y < height) {
@@ -186,12 +179,23 @@ public class Map {
         }
         return null; // Hors de la carte
     }
+
+    public void setCell(int x, int y, CellType type, Object content) {
+        if (isAccessible(x, y)) {
+            Cell cell = grid[x][y];
+            if (cell != null) {
+                cell.setType(type);
+                cell.setContent(content);
+            }
+        }
+    }
+
     
 
     // Vérifier l'accessibilité
     public boolean isAccessible(int x, int y) {
         Cell cell = getCell(x, y);
-        return cell.getType() == CellType.EMPTY;
+        return (cell.getType() == CellType.EMPTY&&(x >= 0 && x < width && y >= 0 && y < height));
     }
 
     // Obtenir la position de départ
@@ -218,4 +222,14 @@ public class Map {
     public Point getMachinePos() {
         return MachinePos;
     }
+
+
+    public Factory getFactoryAtPosition(int x, int y) {
+    Cell cell = getCell(x, y);
+    if (cell != null && cell.getType() == CellType.FACTORY) {
+        return (Factory) cell.getType().getContent();
+    }
+    return null;
+}
+
 }

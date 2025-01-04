@@ -13,6 +13,10 @@ public class Cell {
         
     }
 
+    public void setContent(Object content){
+        this.content=content;
+    }
+
     public CellType getType() {
         return type;
     }

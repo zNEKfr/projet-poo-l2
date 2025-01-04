@@ -6,6 +6,7 @@ public enum CellType {
     EMPTY,       // Case vide
     PLAYER,      // Point de départ
     FACTORY,
+    HARVESTER,
     MARKET,      // Marché
     RESOURCE,    // Ressource générique
     IRON,        // Fer
@@ -41,6 +42,15 @@ public enum CellType {
             throw new UnsupportedOperationException("Cette méthode est réservée au type PLAYER.");
         }
     }
+
+    public void create(Machine machine) {
+        if (this == FACTORY || this == HARVESTER) {
+            this.content = machine;
+        } else {
+            throw new UnsupportedOperationException("Cette méthode est réservée aux types FACTORY ou HARVESTER.");
+        }
+    }
+
 
     /**
      * Retourne le contenu de la cellule.
