@@ -1,3 +1,4 @@
+
 package main;
 
 import entities.*;
@@ -39,6 +40,15 @@ public class GameView extends JPanel {
         this.player1=player;
         setLayout(new GridBagLayout());
 
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int x = e.getX() / cellSize;
+                int y = e.getY() / cellSize;
+                handleCellClick(x, y);
+            }
+        });
+
         // Créer InventoryPanel et définir ses dimensions
         inventoryPanel = new InventoryPanel(player,this);
         inventoryPanel.setPreferredSize(new Dimension(400, 400)); // Taille préférée de l'inventaire
@@ -71,7 +81,18 @@ public class GameView extends JPanel {
             }
         }).start();
         
-       
+        new Timer(1000, e -> {
+            for (int x = 0; x < gameMap.getWidth(); x++) {
+                for (int y = 0; y < gameMap.getHeight(); y++) {
+                    Cell cell = gameMap.getCell(x, y);
+                    if (cell != null && cell.getType() == CellType.HARVESTER && cell.getContent() instanceof Harvester harvester) {
+                        harvester.harvestAdjacentResources(gameMap, x, y);
+                    }
+                }
+            }
+            repaint(); // Mettre à jour la vue
+        }).start();
+        
 
         
     }
@@ -114,7 +135,17 @@ public class GameView extends JPanel {
         
 
     }
-
+    private void identifyTargetResource(Harvester harvester, Map gameMap, int x, int y) {
+        Resource adjacentResource = gameMap.findAdjacentResource(x, y); // Utilisation de la méthode dans Map
+        if (adjacentResource != null) {
+            harvester.setTargetResourceType(adjacentResource.getName()); // Définir la cible
+            System.out.println("Récolteuse ciblant : " + adjacentResource.getName());
+        } else {
+            System.out.println("Aucune ressource valide adjacente détectée !");
+        }
+    }
+    
+    
     /**
      * Méthode pour déclencher l'affichage d'un message temporaire.
      * 
@@ -252,12 +283,43 @@ private boolean isAdjacentToResource(int x, int y) {
 private void placeMachine(Player player, Object machine, int x, int y) {
     Cell cell = gameMap.getCell(x, y);
 
-    if (machine instanceof Harvester) {
+    if (machine instanceof Harvester harvester) {
         cell.setType(CellType.HARVESTER);
-        cell.setContent(machine);
-        player.removeHarvester((Harvester) machine); // Supprime la récolteuse
+        cell.setContent(harvester);
+        player.removeHarvester(harvester); // Supprime la récolteuse de l'inventaire
+
+        // Démarre un thread pour récolter automatiquement les ressources adjacentes
+        // Lancer un thread pour récolter automatiquement
+     // Lancer un thread pour récolter automatiquement
+      // Lancer un thread pour collecter automatiquement
+      new Thread(() -> {
+        while (true) {
+            Resource adjacentResource = findAdjacentResource(gameMap, x, y);
+            if (adjacentResource != null) {
+                System.out.println("Ressource trouvée : " + adjacentResource.getName() +
+                        " avec quantité " + adjacentResource.getQuantity());
+                ((Harvester) machine).harvest(adjacentResource);
+            } else {
+                System.out.println("Aucune ressource adjacente détectée !");
+            }
+
+            try {
+                Thread.sleep(1000); // Récolte toutes les 1 seconde
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }).start();
+    /*cell.setType(CellType.HARVESTER);
+        cell.setContent(harvester);
+        player.removeHarvester(harvester);
+
+        identifyTargetResource(harvester, gameMap, x, y); // Identifier la ressource adjacente
+        harvester.startHarvesting(gameMap, x, y);
+
+        */
         System.out.println("Récolteuse placée en (" + x + ", " + y + ")");
-    } else if (machine instanceof Machine) {
+    }  else if (machine instanceof Machine) {
         cell.setType(CellType.MACHINE);
         cell.setContent(machine);
         player.removeMachine((Machine) machine); // Supprime la machine
@@ -287,6 +349,101 @@ private void placeMachine(Player player, Object machine, int x, int y) {
         repaint(); // Mise à ;jour de l'affichage
     }
 
+   /**
+ * Trouve une ressource adjacente dans toutes les directions (y compris les diagonales).
+ */
+private Resource findAdjacentResource(Map gameMap, int x, int y) {
+    int[][] directions = {
+        {-1, 0}, {1, 0}, {0, -1}, {0, 1},  // Haut, Bas, Gauche, Droite
+        {-1, -1}, {-1, 1}, {1, -1}, {1, 1} // Diagonales
+    };
+
+    for (int[] dir : directions) {
+        int nx = x + dir[0];
+        int ny = y + dir[1];
+
+        if (gameMap.isWithinBounds(nx, ny)) {
+            Cell adjacentCell = gameMap.getCell(nx, ny);
+
+            if (adjacentCell != null && adjacentCell.getContent() instanceof Resource resource) {
+                if (resource.getQuantity() > 0) { // Vérifiez que la ressource est disponible
+                    System.out.println("[findAdjacentResource] Ressource valide trouvée : " + resource.getName() +
+                            " avec quantité " + resource.getQuantity());
+                    return resource;
+                } else {
+                    System.out.println("[findAdjacentResource] Ressource adjacente épuisée ou invalide : " + resource.getName());
+                }
+            } else {
+                System.out.println("[findAdjacentResource] Aucune ressource dans la cellule adjacente.");
+            }
+        }
+    }
+
+    System.out.println("[findAdjacentResource] Aucune ressource valide adjacente détectée !");
+    return null; // Si aucune ressource valide n'a été trouvée
+}
+
+
+
+    
+    
+    
+    private void handleCellClick(int x, int y) {
+        Cell cell = gameMap.getCell(x, y);
+        if (cell != null && cell.getType() == CellType.HARVESTER && cell.getContent() instanceof Harvester harvester) {
+            // Afficher une fenêtre pour transférer les ressources
+            showHarvesterDialog(harvester);
+        }
+    }
+
+    private void displayHarvesterDetails(Harvester harvester) {
+        JFrame frame = new JFrame("Récolteuse");
+        frame.setSize(300, 200);
+        frame.setLayout(new GridLayout(3, 1));
+    
+        JLabel stockLabel = new JLabel("Stock actuel : " + harvester.getCurrentStorage() + "/" + harvester.getCapacity(), SwingConstants.CENTER);
+        JButton transferButton = new JButton("Transférer dans l'inventaire");
+        JButton closeButton = new JButton("Fermer");
+    
+        transferButton.addActionListener(e -> {
+            harvester.transferToPlayer(player1);
+            stockLabel.setText("Stock actuel : " + harvester.getCurrentStorage() + "/" + harvester.getCapacity());
+            inventoryPanel.updateInventory(); // Met à jour l'inventaire
+        });
+    
+        closeButton.addActionListener(e -> frame.dispose());
+    
+        frame.add(stockLabel);
+        frame.add(transferButton);
+        frame.add(closeButton);
+        frame.setVisible(true);
+    }
+    
+
+    private void showHarvesterDialog(Harvester harvester) {
+        JFrame frame = new JFrame("Récolteuse");
+        frame.setSize(300, 200);
+        frame.setLayout(new GridLayout(3, 1));
+    
+        JLabel stockLabel = new JLabel("Stock actuel : " + harvester.getCurrentStorage() + "/" + harvester.getCapacity(), SwingConstants.CENTER);
+        JButton transferButton = new JButton("Transférer dans l'inventaire");
+        JButton closeButton = new JButton("Fermer");
+    
+        transferButton.addActionListener(e -> {
+            int transferredAmount = harvester.transferToPlayer(player1); // Transfert vers l'inventaire
+            stockLabel.setText("Stock actuel : " + harvester.getCurrentStorage() + "/" + harvester.getCapacity());
+            inventoryPanel.updateInventory(); // Met à jour l'affichage de l'inventaire
+            JOptionPane.showMessageDialog(frame, transferredAmount + " unités transférées dans l'inventaire !");
+        });
+    
+        closeButton.addActionListener(e -> frame.dispose());
+    
+        frame.add(stockLabel);
+        frame.add(transferButton);
+        frame.add(closeButton);
+        frame.setVisible(true);
+    }
+    
     
     
     

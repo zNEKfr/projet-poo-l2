@@ -1,3 +1,5 @@
+
+
 package world;
 
 import java.awt.*;
@@ -16,12 +18,13 @@ public class Cell {
         return type;
     }
 
-    public void setType(CellType type) {
-        this.type = type;
-    }
+   
 
     public Object getContent() {
         return content;
+    }
+    public void setType(CellType type) {
+        this.type = type;
     }
 
     public void setContent(Object content) {

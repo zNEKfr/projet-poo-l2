@@ -1,4 +1,4 @@
-package world;
+ package world;
 
 import java.awt.Point;
 import java.util.Random;
@@ -136,20 +136,25 @@ public class Map {
         // Associe la ressource à la cellule et change son type en fonction de la ressource
         if (resource instanceof Iron) {
             grid[resourceX][resourceY].setType(CellType.IRON);
+            grid[resourceX][resourceY].setContent(resource);
             grid[resourceX][resourceY].getType().create(10, 20);
 
         } else if (resource instanceof Wood) {
             grid[resourceX][resourceY].setType(CellType.WOOD);
+            grid[resourceX][resourceY].setContent(resource);
             grid[resourceX][resourceY].getType().create(10, 20);
+            
             grid[resourceX][resourceY].getType().getContent().getClass();
 
 
         } else if (resource instanceof Coal) {
             grid[resourceX][resourceY].setType(CellType.COAL);
+            grid[resourceX][resourceY].setContent(resource);
             grid[resourceX][resourceY].getType().create(10, 20);
 
         } else if (resource instanceof Fiber) {
             grid[resourceX][resourceY].setType(CellType.FIBER);
+            grid[resourceX][resourceY].setContent(resource);
             grid[resourceX][resourceY].getType().create(10, 20);
         }
 
@@ -208,12 +213,40 @@ public class Map {
         System.out.print(x+"explique"+y);
         return (Math.abs((playerPosition.x-x))<=1&&Math.abs((playerPosition.y-y))<=1);
     }
+    public Resource findAdjacentResource(int x, int y) {
+        int[][] directions = {
+            {-1, 0}, {1, 0}, {0, -1}, {0, 1},  // Haut, Bas, Gauche, Droite
+            {-1, -1}, {-1, 1}, {1, -1}, {1, 1} // Diagonales
+        };
+    
+        for (int[] dir : directions) {
+            int nx = x + dir[0];
+            int ny = y + dir[1];
+    
+            if (isWithinBounds(nx, ny)) { // Vérifie que la cellule est valide
+                Cell adjacentCell = getCell(nx, ny);
+                if (adjacentCell != null && adjacentCell.getContent() instanceof Resource resource) {
+                    if (resource.getQuantity() > 0) {
+                        System.out.println("[findAdjacentResource] Ressource trouvée : " + resource.getName() +
+                                           " avec quantité " + resource.getQuantity());
+                        return resource;
+                    }
+                }
+            }
+        }
+    
+        System.out.println("[findAdjacentResource] Aucune ressource valide adjacente détectée !");
+        return null;
+    }
+    
+    
      /**
      * Vérifie si les coordonnées sont dans les limites de la carte.
      */
     public boolean isWithinBounds(int x, int y) {
         return x >= 0 && x < width && y >= 0 && y < height;
     }
+    
     public boolean canPlaceHarvester(int x, int y) {
     if (!isWithinBounds(x, y)) return false;
     Cell cell = getCell(x, y);

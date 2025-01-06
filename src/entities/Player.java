@@ -19,6 +19,7 @@ public class Player {
     private int argent;
     private List<Machine> machines; // Liste pour stocker les machines
     private List<Harvester> harvesters;
+    private List<Resource> inventory = new ArrayList<>();
   
 
     public Player(String name){
@@ -32,7 +33,9 @@ public class Player {
         this.life=3;
         this.eat=5;
         this.argent=0;
+        this.inventory = new ArrayList<>(); 
     }
+    
     public void addMachineToInventory(Machine machine) {
         inventaire.addMachine(machine);
     }
@@ -43,9 +46,26 @@ public class Player {
     public List<Machine> getMachines() {
         return inventaire.getMachines();
     }
+   
     
     public List<Harvester> getHarvesters() {
         return inventaire.getHarvesters();
+    }
+    public void addInventory(Resource res) {
+        boolean added = false;
+    
+        for (Resource invRes : inventory) {
+            if (invRes.getName().equals(res.getName())) {
+                invRes.setQuantity(invRes.getQuantity() + res.getQuantity());
+                added = true;
+                break;
+            }
+        }
+    
+        if (!added) {
+            inventory.add(res.createCopy());
+        }
+        inventaire.addInventory(res);
     }
     
 
@@ -95,9 +115,7 @@ public void removeHarvester(Harvester harvester) {
         upXp(30);
     }
 
-    public void addInventory(Resource res){
-        inventaire.addInventory(res);
-    }
+    
 
     
     public Recuperable[] getInventory(){
@@ -131,8 +149,7 @@ public void removeHarvester(Harvester harvester) {
 
    
 
-     
-
+   
     
 
 

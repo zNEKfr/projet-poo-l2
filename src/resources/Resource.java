@@ -1,13 +1,39 @@
+
+
 package resources;
 
 import java.awt.Image;
 import main.*;
+
+import java.awt.Image;
+import main.Recuperable;
 
 public abstract class Resource extends Recuperable{
     private int maxQuantity;   // Quantité maximale (capacité totale)
     private int timeRegeneration;
     private boolean regenerating = false;
     private boolean takeResource=false; 
+
+    public Resource(String name, int quantity, int maxQuantity) {
+        super(name, quantity);
+        this.maxQuantity = maxQuantity;
+    }
+    
+
+    public void setMaxQuantity(int maxQuantity) {
+        this.maxQuantity = maxQuantity;
+    }
+
+
+    /**
+     * Récolte une quantité spécifique de la ressource.
+     * @param amount La quantité à récolter.
+     * @return La quantité réellement récoltée.
+     */
+    
+    
+
+   
     
 
     public  Resource(String name, int quantity, int maxQuantity,int timeReg) {
@@ -61,23 +87,8 @@ public abstract class Resource extends Recuperable{
     }
 
 
-    public void regenerate() {
-        if (getQuantity() < maxQuantity && !regenerating) { // Si la ressource n'a pas atteint la limite et qu'elle n'est pas en régénération
-            regenerating = true; // Indique que la régénération a commencé
-            new Thread(() -> { // Utilisation d'un thread pour régénérer la ressource en arrière-plan
-                while (getQuantity() < maxQuantity) {
-                    try {
-                        setQuantity(getQuantity()+1);
-                        Thread.sleep(timeRegeneration); // Délai entre chaque régénération (1 seconde)
+   
     
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                }
-                regenerating = false; // Une fois la quantité maximale atteinte, on arrête la régénération
-            }).start();
-        }
-    }
 
     public void setInventory(int  qtt){
         
@@ -87,8 +98,40 @@ public abstract class Resource extends Recuperable{
 
     public abstract Image getImage();
 
-
-   
+    public synchronized int collect(int amount) {
+        if (amount <= 0) {
+            return 0;
+        }
+        int collected = Math.min(getQuantity(), amount);
+        setQuantity(getQuantity() - collected);
+        System.out.println("Collecté : " + collected + ", restant : " + getQuantity());
+        return collected;
+    }
+    
+    
+    public synchronized void regenerate() {
+        if (getQuantity() < maxQuantity && !regenerating) {
+            regenerating = true;
+            new Thread(() -> {
+                while (getQuantity() < maxQuantity) {
+                    try {
+                        Thread.sleep(timeRegeneration);
+                        synchronized (this) {
+                            setQuantity(getQuantity() + 1);
+                            System.out.println("[regenerate] " + getName() + " régénérée à " + getQuantity());
+                        }
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+                regenerating = false;
+            }).start();
+        }
+    }
+    
+    
+    
+    
 
     
 }
