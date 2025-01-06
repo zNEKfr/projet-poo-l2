@@ -2,6 +2,7 @@ package main;
 
 import entities.*;
 import java.awt.*;
+import java.util.Arrays;
 import javax.swing.*;
 import main.utils.ImageLoader;
 import resources.*;
@@ -30,7 +31,6 @@ public class GameView extends JPanel {
     private Timer messageTimer; // Timer pour gérer la durée d'affichage du message
     private Timer inventaryTimer;
     private InventoryPanel inventoryPanel;
-    private FactoryPanel factoryPanel;
     
 
    
@@ -46,7 +46,6 @@ public class GameView extends JPanel {
         inventoryPanel = new InventoryPanel(player,this);
         inventoryPanel.setPreferredSize(new Dimension(400, 400)); // Taille préférée de l'inventaire
         inventoryPanel.setBackground(Color.GRAY); // Fond gris
-        factoryPanel=null;
         // Ajouter InventoryPanel avec des contraintes pour le centrer
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridx = 0; // Colonne
@@ -86,58 +85,57 @@ public class GameView extends JPanel {
     }
 
     public void displayFactory(Factory factory) {
-        if (factoryPanel == null) {
-            factoryPanel = new FactoryPanel(factory, this.player1);
-            factoryPanel.setPreferredSize(new Dimension(600, 400));
-            factoryPanel.setBackground(Color.GRAY);
+    FactoryPanel factoryPanel = factory.GetPanel(); // Récupère le panneau spécifique à la Factory
+    factoryPanel.updateInventory(); // Mettre à jour l'interface de la Factory
+    factoryPanel.setVisible(true);
 
-            // Ajouter FactoryPanel
-            GridBagConstraints gbc = new GridBagConstraints();
-            gbc.gridx = 0;
-            gbc.gridy = 1;
-            gbc.weightx = 1.0;
-            gbc.weighty = 1.0;
-            gbc.anchor = GridBagConstraints.CENTER;
-            gbc.fill = GridBagConstraints.BOTH;
-            add(factoryPanel, gbc);
-        }
-
-        factoryPanel.updateInventory(); // Mettre à jour l'inventaire de l'usine
-        factoryPanel.setVisible(true);
-        revalidate();
-        repaint();
+    if (!Arrays.asList(getComponents()).contains(factoryPanel)) {
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = 0; // Colonne
+        gbc.gridy = 1; // Ligne
+        gbc.weightx = 1.0;
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.fill = GridBagConstraints.BOTH;
+        add(factoryPanel, gbc);
     }
 
+    revalidate();
+    repaint();
+}
+
+
     @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
+protected void paintComponent(Graphics g) {
+    super.paintComponent(g);
 
-        // Dessin de la carte
-        for (int x = 0; x < gameMap.getWidth(); x++) {
-            for (int y = 0; y < gameMap.getHeight(); y++) {
-                Cell cell = gameMap.getCell(x, y);
-                if (cell != null && cell.getImage() != null) {
-                    g.drawImage(cell.getImage(), x * cellSize, y * cellSize, cellSize, cellSize, null);
-                }
+    // Dessin de la carte
+    for (int x = 0; x < gameMap.getWidth(); x++) {
+        for (int y = 0; y < gameMap.getHeight(); y++) {
+            Cell cell = gameMap.getCell(x, y);
+            if (cell != null && cell.getImage() != null) {
+                g.drawImage(cell.getImage(), x * cellSize, y * cellSize, cellSize, cellSize, null);
+            }
 
-                // Affichage des ressources
-                if (cell != null && cell.getType().isResource()) {
-                    Resource resource = (Resource) cell.getType().getContent();
+            // Affichage des ressources
+            if (cell != null && cell.getType().isResource()) {
+                Object content = cell.getContent(); // Récupérer le contenu de la cellule
+                if (content instanceof Resource resource) { // Vérifie que le contenu est une ressource
                     String quantity = String.valueOf(resource.getQuantity());
                     g.setColor(Color.RED);
-                    g.drawString(quantity, x * cellSize + 5, y * cellSize -5);
+                    g.drawString(quantity, x * cellSize + 5, y * cellSize - 5);
                 }
             }
         }
-
-        // Affichage du message temporaire si nécessaire
-        if (showMessage && takenResourceMessage != null) {
-            g.setColor(Color.BLACK);
-            g.drawString(takenResourceMessage, 20, 20); // Position du message
-        }
-        
-
     }
+
+    // Affichage du message temporaire si nécessaire
+    if (showMessage && takenResourceMessage != null) {
+        g.setColor(Color.BLACK);
+        g.drawString(takenResourceMessage, 20, 20); // Position du message
+    }
+}
+
 
     /**
      * Méthode pour déclencher l'affichage d'un message temporaire.
@@ -179,12 +177,7 @@ public class GameView extends JPanel {
 
     }
 
-    public void updateUsine(boolean state){
-        
-        factoryPanel.updateInventory();
-        factoryPanel.setVisible(state);
-        repaint();
-    }
+    
 
     
 
@@ -196,13 +189,16 @@ public class GameView extends JPanel {
             for (int y = 0; y < gameMap.getHeight(); y++) {
                 Cell cell = gameMap.getCell(x, y);
                 if (cell != null && cell.getType().isResource()) {
-                    Resource resource = (Resource) cell.getType().getContent();
-                    resource.regenerate();
+                    Object content = cell.getContent(); // Récupérer le contenu de la cellule
+                    if (content instanceof Resource resource) { // Vérifie que le contenu est une ressource
+                        resource.regenerate();
+                    }
                 }
             }
         }
-        repaint(); // Mise à ;jour de l'affichage
+        repaint(); // Mise à jour de l'affichage
     }
+    
 
 
     public void displayPlacementInterface(Player player, Machine machine) {
@@ -224,6 +220,7 @@ public class GameView extends JPanel {
                     // Définir l'apparence du bouton en fonction de l'image de la cellule
                     ImageIcon icon = new ImageIcon(cell.getImage());
                     cellButton.setIcon(icon);
+                    
                     cellButton.setEnabled(canPlace(machine, x, y)); // Activer seulement si le placement est valide
                 }
     
@@ -232,7 +229,12 @@ public class GameView extends JPanel {
     
                 // Ajout de l'action au clic sur le bouton
                 cellButton.addActionListener(e -> {
-                    placeMachine(player, machine, finalX, finalY);
+                    Factory a=(Factory)machine.createCopy();
+                    
+                    a.setPosX(finalX);
+                    a.setPosY(finalY);
+
+                    placeMachine(player, a, finalX, finalY);
                     placementFrame.dispose(); // Fermer la fenêtre de placement après l'action
                     repaint(); // Mettre à jour la vue
                 });
@@ -291,25 +293,38 @@ private boolean isAdjacentToResource(int x, int y) {
 /**
  * Place une machine ou une récolteuse sur la carte.
  */
+
+
+
 private void placeMachine(Player player, Machine machine, int x, int y) {
     Cell cell = gameMap.getCell(x, y);
 
-    if (machine instanceof Harvester) {
-        gameMap.setCell(x, y, CellType.HARVESTER, machine);
-        cell.getType().create(machine);
-        player.enleverInventory((Harvester) machine); // Supprime la récolteuse
+    if (cell == null || cell.getType() != CellType.EMPTY) {
+        System.out.println("Impossible de placer la machine ici. La case n'est pas vide ou est invalide.");
+        return;
+    }
+
+    if (machine instanceof Harvester harvester) {
+        harvester.setPosX(x);
+        harvester.setPosY(y);
+        gameMap.setCell(x, y, CellType.HARVESTER, harvester);
         System.out.println("Récolteuse placée en (" + x + ", " + y + ")");
-    } else if (machine instanceof Factory) {
-        gameMap.setCell(x, y, CellType.FACTORY, machine);
-        cell.getType().create(machine);
-        player.enleverInventory((Factory) machine); // Supprime la machine
-        System.out.println("Machine placée en (" + x + ", " + y + ")");
+        player.enleverInventory(harvester); // Retirer la récolteuse de l'inventaire du joueur
+    } else if (machine instanceof Factory factory) {
+        factory.setPosX(x);
+        factory.setPosY(y);
+        gameMap.setCell(x, y, CellType.FACTORY, factory);
+        System.out.println("Usine placée en (" + x + ", " + y + ")");
+        player.enleverInventory(factory); // Retirer la factory de l'inventaire du joueur
+    } else {
+        System.out.println("Type de machine non pris en charge.");
+        return;
     }
 
     // Rafraîchir l'inventaire après le placement
-    GameView gameView = this; // Obtenir la référence à GameView
-    gameView.updateInventory(true);
+    this.updateInventory(true);
 }
+
 
 
 

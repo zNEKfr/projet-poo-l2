@@ -117,8 +117,10 @@ public class InventoryPanel extends JPanel {
             inventorySection.add(quantityLabel);   // Colonne 2
             inventorySection.add(imageLabel);      // Colonne 3
 
-            if (resource instanceof Machine machine) {
+            if (resource instanceof Machine machine&&(resource.getQuantity())>0) {
+                
                 JButton placeButton = new JButton("Poser");
+                
                 placeButton.addActionListener(e -> gameView.displayPlacementInterface(player, machine));
                 inventorySection.add(placeButton);
             } else {

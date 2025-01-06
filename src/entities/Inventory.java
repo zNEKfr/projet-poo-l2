@@ -10,26 +10,42 @@ public class Inventory {
     private ArrayList<Recuperable> resource;
     private Thread inventoryUpdaterThread; // Thread pour la mise à jour
     private volatile boolean running; // Contrôle pour arrêter le thread si nécessaire
+    private int maxCapacity = Integer.MAX_VALUE; // Valeur par défaut : illimitée
 
     public Inventory() {
         resource = new ArrayList<>();
         startInventoryUpdater(); // Lancer le thread au démarrage
     }
 
-    public void addInventory(Recuperable resource) {
-        boolean find = false;
+    public boolean addInventory(Recuperable resource) {
+       
+        int currentTotalQuantity = 0;
+        for (Recuperable res : this.resource) {
+            currentTotalQuantity += res.getQuantity();
+        }
+
+        if (currentTotalQuantity + resource.getQuantity() <= maxCapacity) {
+            boolean find = false;
+       
         for (Recuperable res : this.resource) {
             if (res.getName().equals(resource.getName())) {
                 res.setQuantity(res.getQuantity() + resource.getQuantity());
-                System.out.println(res.getQuantity());
+                //System.out.println(res.getQuantity());
                 find = true;
                 break;
             }
         }
         if (!find) {
-            System.out.println(resource.getName());
+            //System.out.println(resource.getName());
             this.resource.add(resource.createCopy());
+            return false;
         }
+       
+        }
+        return true;
+    }
+    public void addInventoryMachine(Machine resource) {
+        this.resource.add(resource.createCopy());
     }
 
     public boolean enleverInventory(Recuperable resource){
@@ -100,7 +116,7 @@ public class Inventory {
                 boolean found = false;
                 
                 for (Recuperable item : resource) {
-                   System.err.println(item.getName());
+                   //System.err.println(item.getName());
                     if (item.getName().equals(ingredientName) && item.getQuantity() >= requiredQuantity) {
                         found = true;
                         break;
@@ -140,7 +156,7 @@ public class Inventory {
                 try {
                     Thread.sleep(recette.getCraftingTime());
                     addInventory(recette.getResult().createCopy());
-                    System.out.println("Craft terminé : " + recette.getResultName());
+                    //System.out.println("Craft terminé : " + recette.getResultName());
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -148,5 +164,21 @@ public class Inventory {
 
             return true; // Craft lancé avec succès
         }
+    }
+
+    public void setQuantityMax(int maxCapacity) {
+        this.maxCapacity = maxCapacity;
+    }
+
+    public int getQuantityMax() {
+        return maxCapacity;
+    }
+
+    public int currentTotalQuantity() {
+        int total = 0;
+        for (Recuperable item : resource) {
+            total += item.getQuantity();
+        }
+        return total;
     }
 }

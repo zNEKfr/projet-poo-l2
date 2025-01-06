@@ -14,6 +14,7 @@ public class Factory extends Machine {
     private int baseCapacity = 100; 
     private double craftingSpeedMultiplier = 1.0; 
     private Image convoyer = ImageLoader.getImage("conveyor");
+    private final FactoryPanel panel;
 
     public Factory(String name, int quantity, Player player, MachineFeature... features) {
         super(name, quantity, player);
@@ -24,6 +25,23 @@ public class Factory extends Machine {
             this.features.add(feature);
             applyFeature(feature); // Appliquer les modifications correspondantes
         }
+    
+        // Appliquer la capacité maximale une fois les fonctionnalités ajoutées
+        factoryInventory.setQuantityMax(baseCapacity);
+    
+        this.panel = new FactoryPanel(this, getPlayer());
+    }
+    
+
+    public FactoryPanel GetPanel() {
+        return new FactoryPanel(this, getPlayer());
+    }
+    
+    
+
+
+    public void UpdateInventory(){
+        panel.updateInventory();
     }
 
     public Image getImage() {
@@ -31,17 +49,38 @@ public class Factory extends Machine {
     }
 
     public Factory createCopy() {
-        return new Factory(super.getName(), super.getQuantity(), super.getPlayer(), features.toArray(new MachineFeature[0]));
+        // Créer une nouvelle Factory avec les mêmes caractéristiques de base
+        Factory temp = new Factory(super.getName(), super.getQuantity(), super.getPlayer(), features.toArray(new MachineFeature[0]));
+        
+        // Copier les positions
+        temp.setPosX(getPosX());
+        temp.setPosY(getPosY());
+        
+        // Copier l'inventaire
+        
+        
+        // Copier les états internes
+        temp.currentRecipe = this.currentRecipe; // Copier la recette actuelle si nécessaire
+        temp.isCrafting = this.isCrafting; // Copier l'état de crafting
+        temp.baseCapacity = this.baseCapacity; // Capacité de base
+        temp.craftingSpeedMultiplier = this.craftingSpeedMultiplier; // Multiplicateur de vitesse
+    
+        return temp;
     }
+    
 
     private void applyFeature(MachineFeature feature) {
         switch (feature) {
             case RAPIDE -> craftingSpeedMultiplier = 0.5; // Réduit le temps de crafting de moitié
-            case XL -> baseCapacity *= 2; // Double la capacité d'inventaire
+            case XL -> baseCapacity = 50; // Capacité maximale augmentée
             case POLYVALENTE -> System.out.println("Machine polyvalente : reconfiguration permise.");
-            case FRAGILE -> System.out.println("Machine fragile : attention aux dysfonctionnements !");
+            case FRAGILE -> baseCapacity = 20; // Capacité maximale réduite pour les machines fragiles
         }
+    
+        // Ajuster la capacité maximale de l'inventaire après application de la fonctionnalité
+        factoryInventory.setQuantityMax(baseCapacity);
     }
+    
 
     // Méthodes pour gérer l'inventaire
     public void FromPlayerInventoryToInventory(Recuperable resource) {
@@ -161,5 +200,9 @@ public class Factory extends Machine {
     public boolean hasFeature(MachineFeature feature) {
         return features.contains(feature);
     }
+
+  
+
+    
 }
 

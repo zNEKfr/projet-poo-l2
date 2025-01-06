@@ -12,6 +12,7 @@ public class FactoryPanel extends JPanel {
     private Player player; // Le joueur
     private JPanel inventorySection; // Section de l'inventaire interne de la Factory
     private JPanel recipeSection; // Section pour afficher les recettes disponibles
+    private JLabel capacityLabel; // Label pour afficher la capacité de l'inventaire
     private JPanel playerInventorySection; // Section pour afficher l'inventaire du joueur
     private JLabel craftingStatusLabel; // Statut du crafting
     private JButton closeButton; // Bouton pour fermer le panneau
@@ -31,6 +32,11 @@ public class FactoryPanel extends JPanel {
         // Panneau principal
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+
+        capacityLabel = new JLabel("Capacité : 0 / " + factory.getFactoryInventory().getQuantityMax(), SwingConstants.CENTER);
+        capacityLabel.setFont(new Font("Arial", Font.BOLD, 14));
+        capacityLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
+        mainPanel.add(capacityLabel);
 
         // Section pour l'inventaire interne de la Factory
         inventorySection = createInventorySection();
@@ -117,6 +123,7 @@ public class FactoryPanel extends JPanel {
                 factory.FromInventoryToPlayerInventory(resource);
                 updateInventory(); // Rafraîchit l'affichage
                 updatePlayerInventory(); // Rafraîchit l'inventaire du joueur
+                updateCapacityLabel();
             });
 
             inventorySection.add(nameLabel);
@@ -126,6 +133,7 @@ public class FactoryPanel extends JPanel {
         }
         inventorySection.revalidate();
         inventorySection.repaint();
+        updateCapacityLabel();
     }
 
     public void updatePlayerInventory() {
@@ -140,6 +148,7 @@ public class FactoryPanel extends JPanel {
                 factory.FromPlayerInventoryToInventory(resource);
                 updateInventory(); // Rafraîchit l'affichage
                 updatePlayerInventory(); // Rafraîchit l'inventaire du joueur
+                updateCapacityLabel();
             });
 
             playerInventorySection.add(nameLabel);
@@ -149,6 +158,13 @@ public class FactoryPanel extends JPanel {
         }
         playerInventorySection.revalidate();
         playerInventorySection.repaint();
+    }
+
+    public void updateCapacityLabel() {
+        int currentQuantity = factory.getFactoryInventory().currentTotalQuantity();
+        int maxCapacity = factory.getFactoryInventory().getQuantityMax();
+        capacityLabel.setText("Capacité : " + currentQuantity + " / " + maxCapacity);
+        capacityLabel.repaint();
     }
 
     public void updateRecipes() {
