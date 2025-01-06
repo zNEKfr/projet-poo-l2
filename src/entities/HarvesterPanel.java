@@ -41,6 +41,7 @@ public class HarvesterPanel extends JPanel {
         JScrollPane inventoryScrollPane = new JScrollPane(inventorySection);
         inventoryScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         inventoryScrollPane.setBorder(BorderFactory.createTitledBorder("Inventaire de la Récolteuse"));
+        inventoryScrollPane.setPreferredSize(new Dimension(500, 200));
         mainPanel.add(inventoryScrollPane);
 
         // Bouton pour fermer
@@ -49,6 +50,8 @@ public class HarvesterPanel extends JPanel {
         mainPanel.add(closeButton);
 
         add(mainPanel, BorderLayout.CENTER);
+
+        // Initialiser l'affichage
         updateInventory();
     }
 
@@ -58,16 +61,23 @@ public class HarvesterPanel extends JPanel {
     public void updateInventory() {
         inventorySection.removeAll();
         for (Recuperable resource : harvester.getHarvesterInventory().getInventory()) {
+            // Nom de la ressource
             JLabel nameLabel = new JLabel(resource.getName(), SwingConstants.CENTER);
-            JLabel quantityLabel = new JLabel(String.valueOf(resource.getQuantity()), SwingConstants.CENTER);
+            nameLabel.setFont(new Font("Arial", Font.PLAIN, 12));
 
+            // Quantité de la ressource
+            JLabel quantityLabel = new JLabel("Quantité : " + resource.getQuantity(), SwingConstants.CENTER);
+            quantityLabel.setFont(new Font("Arial", Font.PLAIN, 12));
+
+            // Bouton pour récupérer la ressource
             JButton transferToPlayerButton = new JButton("Récupérer");
             transferToPlayerButton.addActionListener(e -> {
                 harvester.transferToPlayer(resource); // Transfère la ressource au joueur
-                updateInventory(); // Met à jour l'inventaire de la récolteuse
+                updateInventory(); // Met à jour l'affichage de l'inventaire
                 updateCapacityLabel(); // Met à jour la capacité affichée
             });
 
+            // Ajouter les éléments à l'interface
             inventorySection.add(nameLabel);
             inventorySection.add(quantityLabel);
             inventorySection.add(transferToPlayerButton);
