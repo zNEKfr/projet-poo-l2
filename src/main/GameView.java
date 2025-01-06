@@ -22,6 +22,7 @@ public class GameView extends JPanel {
     private Image player = ImageLoader.getImage("Player");
     private Image sablet = ImageLoader.getImage("sablet");
     private Image steel = ImageLoader.getImage("steel");
+    private Image recolteuse = ImageLoader.getImage("recolteuse");
 
     // Message temporaire
     private String takenResourceMessage = null; // Message à afficher temporairement
@@ -103,6 +104,25 @@ public class GameView extends JPanel {
     revalidate();
     repaint();
 }
+    public void displayRecolteuse(Harvester recolteuse){
+        HarvesterPanel recolteusePanel = recolteuse.getPanel(); // Récupère le panneau spécifique à la Factory
+        recolteusePanel.updateInventory(); // Mettre à jour l'interface de la Factory
+        recolteusePanel.setVisible(true);
+
+    if (!Arrays.asList(getComponents()).contains(recolteusePanel)) {
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = 0; // Colonne
+        gbc.gridy = 1; // Ligne
+        gbc.weightx = 1.0;
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.fill = GridBagConstraints.BOTH;
+        add(recolteusePanel, gbc);
+    }
+
+    revalidate();
+    repaint();
+    }
 
 
     @Override
@@ -229,7 +249,7 @@ protected void paintComponent(Graphics g) {
     
                 // Ajout de l'action au clic sur le bouton
                 cellButton.addActionListener(e -> {
-                    Factory a=(Factory)machine.createCopy();
+                    Machine a=(Machine)machine.createCopy();
                     
                     a.setPosX(finalX);
                     a.setPosY(finalY);
@@ -254,7 +274,7 @@ protected void paintComponent(Graphics g) {
         placementFrame.setVisible(true);
     }
 
-    private boolean canPlace(Object machine, int x, int y) {
+    private boolean canPlace(Machine machine, int x, int y) {
     Cell cell = gameMap.getCell(x, y);
 
     if (cell == null || cell.getType() != CellType.EMPTY) {
@@ -263,7 +283,7 @@ protected void paintComponent(Graphics g) {
 
     if (machine instanceof Harvester) {
         // Une récolteuse doit être adjacente à une ressource
-        return isAdjacentToResource(x, y);
+        return true;
     } else if (machine instanceof Machine) {
         // Une machine peut être placée sur n'importe quelle case vide
         return true;

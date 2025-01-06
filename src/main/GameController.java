@@ -7,6 +7,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JFrame;
 import javax.swing.Timer;
 import main.utils.GameSaveManager;
 import resources.Resource;
@@ -58,7 +59,10 @@ public class GameController {
                         openMarketInterface(); // Ouvrir le marché
                     } else if (clickedFactory != null) {
                         openFactoryInterface(clickedFactory); // Ouvrir l'interface de la Factory
-                    } else {
+                    } 
+                    else if (clickedCell.getType() == CellType.HARVESTER) {
+                        openRecolteuseInterface((Harvester)clickedCell.getContent());
+                    }else {
                         mouseMove(e.getX(), e.getY());
                         CollectRessource(e.getX(), e.getY());
                     }
@@ -88,6 +92,13 @@ public class GameController {
             
         });
     }
+
+   public void openRecolteuseInterface(Harvester harvester) {
+    HarvesterPanel panel = harvester.getPanel(); // Obtenir le panneau associé
+    gameView.displayRecolteuse(harvester);
+   
+}
+
 
     // Ouvrir le panneau du marché
     private void openMarketInterface() {

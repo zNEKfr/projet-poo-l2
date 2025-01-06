@@ -55,12 +55,12 @@ public class Market {
 
     // Méthode pour effectuer une transaction et ajouter la machine au joueur
     public void transaction(String machineName) {
-        Factory factory;
+        Machine factory;
         switch (machineName) {
             case "Factory Fragile" -> factory = new Factory(machineName, 1, player, MachineFeature.FRAGILE);
             case "Factory Polyvalente" -> factory = new Factory(machineName, 1, player, MachineFeature.POLYVALENTE);
-            case "Harvester XL" -> factory = new Factory(machineName, 1, player, MachineFeature.XL);
-            case "Harvester Rapide" -> factory = new Factory(machineName, 1, player, MachineFeature.RAPIDE);
+            case "Harvester XL" -> factory = new Harvester(machineName, 1, player, MachineFeature.XL);
+            case "Harvester Rapide" -> factory = new Harvester(machineName, 1, player, MachineFeature.RAPIDE);
             default -> factory = new Factory(machineName, 1, player);
         }
         player.addInventory(factory);

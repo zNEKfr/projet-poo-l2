@@ -79,7 +79,7 @@ public class Cell {
             case FACTORY:
                 return ImageLoader.getImage("conveyor");
             case HARVESTER:
-                return ImageLoader.getImage("harvester");
+                return ImageLoader.getImage("recolteuse");
             default:
                 return baseImage; // Par défaut, retourne le fond de base
         }
