@@ -11,14 +11,12 @@ import world.Map;
 public class Harvester extends Machine {
     private final Inventory harvesterInventory; // Inventaire de la récolteuse
     private final Player player; // Joueur associé
-        private final EnumSet<MachineFeature> features; 
-        private int baseCapacity = 100; 
-        private double craftingSpeedMultiplier = 1.0; 
-        private Image harvester = ImageLoader.getImage("recolteuse");
-        HarvesterPanel panel;
-
-
-
+    private final EnumSet<MachineFeature> features;
+    private int baseCapacity = 100;
+    private double craftingSpeedMultiplier = 1.0;
+    private Image harvester = ImageLoader.getImage("recolteuse");
+    private final HarvesterPanel panel;
+    private boolean isHarvesting; // Pour contrôler la récolte automatique
 
     public Harvester(String name, int quantity, Player player, MachineFeature... features) {
         super(name, quantity, player);
@@ -29,10 +27,8 @@ public class Harvester extends Machine {
             this.features.add(feature);
             applyFeature(feature); // Appliquer les modifications correspondantes
         }
-        panel=new HarvesterPanel(this,this.player);
+        panel = new HarvesterPanel(this, this.player);
     }
-
-    
 
     @Override
     public void configure(Recette recette) {
@@ -45,6 +41,37 @@ public class Harvester extends Machine {
         copy.setPosX(getPosX());
         copy.setPosY(getPosY());
         return copy;
+    }
+
+    /**
+     * Démarre la récolte automatique avec un délai de 3 secondes.
+     */
+    public void startAutomaticHarvest(Map map) {
+        if (isHarvesting) {
+            System.out.println("La récolte est déjà en cours !");
+            return;
+        }
+
+        isHarvesting = true;
+
+        new Thread(() -> {
+            while (isHarvesting) {
+                try {
+                    harvest(map); // Récolte les ressources adjacentes
+                    Thread.sleep(3000); // Attendre 3 secondes entre chaque récolte
+                } catch (InterruptedException e) {
+                    System.out.println("Récolte automatique interrompue !");
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }).start();
+    }
+
+    /**
+     * Arrête la récolte automatique.
+     */
+    public void stopAutomaticHarvest() {
+        isHarvesting = false;
     }
 
     /**
@@ -64,13 +91,21 @@ public class Harvester extends Machine {
 
                 // Si la cellule contient une ressource
                 if (cell != null && cell.getContent() != null) {
-                    Recuperable resource = (Recuperable)cell.getContent();
-                    harvesterInventory.addInventory(resource.createCopy()); // Ajoute une copie de la ressource à l'inventaire de la récolteuse
-                    cell.setType(CellType.EMPTY); // Réinitialise la cellule
-                    cell.setContent(null); // Supprime le contenu de la cellule
+                    Recuperable resource = (Recuperable) cell.getContent();
+                    if (canAdd(resource)) {
+                        harvesterInventory.addInventory(resource.createCopy()); // Ajoute une copie de la ressource à l'inventaire de la récolteuse
+                        cell.setType(CellType.EMPTY); // Réinitialise la cellule
+                        cell.setContent(null); // Supprime le contenu de la cellule
+                        System.out.println("Récolté : " + resource.getName() + " x" + resource.getQuantity());
+                    } else {
+                        System.out.println("Inventaire de la récolteuse plein !");
+                        break;
+                    }
                 }
             }
         }
+
+        panel.updateInventory(); // Met à jour l'affichage de l'inventaire
     }
 
     /**
@@ -79,15 +114,6 @@ public class Harvester extends Machine {
     public void transferToPlayer(Recuperable resource) {
         if (harvesterInventory.enleverInventory(resource)) {
             player.addInventory(resource.createCopy());
-        }
-    }
-
-    /**
-     * Déplace une ressource de l'inventaire du joueur à celui de la récolteuse.
-     */
-    public void transferFromPlayer(Recuperable resource) {
-        if (player.enleverInventory(resource)) {
-            harvesterInventory.addInventory(resource.createCopy());
         }
     }
 
@@ -102,7 +128,7 @@ public class Harvester extends Machine {
             case POLYVALENTE -> System.out.println("Machine polyvalente : reconfiguration permise.");
             case FRAGILE -> baseCapacity = 20; // Capacité maximale réduite pour les machines fragiles
         }
-    
+
         // Ajuster la capacité maximale de l'inventaire après application de la fonctionnalité
         harvesterInventory.setQuantityMax(baseCapacity);
     }
@@ -115,10 +141,15 @@ public class Harvester extends Machine {
 
     @Override
     public Image getImage() {
-       return harvester;
+        return harvester;
     }
 
     public HarvesterPanel getPanel() {
         return panel;
+    }
+
+    public boolean canAdd(Recuperable resource) {
+        // Vérifie si l'inventaire peut accueillir la ressource
+        return harvesterInventory.currentTotalQuantity() + resource.getQuantity() <= harvesterInventory.getQuantityMax();
     }
 }
