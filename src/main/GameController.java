@@ -8,6 +8,7 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.Timer;
+import main.utils.GameSaveManager;
 import resources.Resource;
 import world.AlgoDéplacement;
 import world.Cell;
@@ -76,8 +77,15 @@ public class GameController {
                 handleKeyPress(e.getKeyCode());
                 AlgoDéplacement.init(gameMap);
                 inventaryKeyPress(e.getKeyCode());
+
+                if (e.getKeyCode() == KeyEvent.VK_S) {
+                    GameSaveManager.saveGame(player, new Market(player), gameMap);
+                    System.out.println("Partie sauvegardée !");
+        }
                
             }
+
+            
         });
     }
 

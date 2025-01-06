@@ -157,6 +157,15 @@ public class Map {
     
 
 }
+
+
+public void clear() {
+    for (int x = 0; x < width; x++) {
+        for (int y = 0; y < height; y++) {
+            grid[x][y] = new Cell(CellType.EMPTY); // Réinitialiser à EMPTY
+        }
+    }
+}
     // Obtenir une case
     public Cell getCell(int x, int y) {
         if (x >= 0 && x < width && y >= 0 && y < height) {

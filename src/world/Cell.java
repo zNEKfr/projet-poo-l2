@@ -48,11 +48,7 @@ public class Cell {
      * @param content Le contenu à associer à la cellule.
      */
     public void setContent(Object content) {
-        if ((type == CellType.FACTORY && !(content instanceof entities.Factory)) ||
-            (type == CellType.HARVESTER && !(content instanceof entities.Harvester)) ||
-            (type.isResource() && !(content instanceof resources.Resource))) {
-            throw new IllegalArgumentException("Contenu incompatible avec le type de cellule : " + type);
-        }
+       
         this.content = content;
     }
 
