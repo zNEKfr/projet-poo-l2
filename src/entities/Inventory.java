@@ -10,25 +10,60 @@ public class Inventory {
     private ArrayList<Recuperable> resource;
     private Thread inventoryUpdaterThread; // Thread pour la mise à jour
     private volatile boolean running; // Contrôle pour arrêter le thread si nécessaire
+    private int maxCapacity = Integer.MAX_VALUE; // Valeur par défaut : illimitée
 
     public Inventory() {
         resource = new ArrayList<>();
         startInventoryUpdater(); // Lancer le thread au démarrage
     }
 
-    public void addInventory(Recuperable resource) {
-        boolean find = false;
+    public boolean addInventory(Recuperable resource) {
+       
+        int currentTotalQuantity = 0;
+        for (Recuperable res : this.resource) {
+            currentTotalQuantity += res.getQuantity();
+        }
+
+        if (currentTotalQuantity + resource.getQuantity() <= maxCapacity) {
+            boolean find = false;
+       
         for (Recuperable res : this.resource) {
             if (res.getName().equals(resource.getName())) {
                 res.setQuantity(res.getQuantity() + resource.getQuantity());
-                System.out.println(res.getQuantity());
+                //System.out.println(res.getQuantity());
                 find = true;
                 break;
             }
         }
         if (!find) {
+            //System.out.println(resource.getName());
             this.resource.add(resource.createCopy());
+            return false;
         }
+       
+        }
+        return true;
+    }
+    public void addInventoryMachine(Machine resource) {
+        this.resource.add(resource.createCopy());
+    }
+
+    public boolean enleverInventory(Recuperable resource){
+       
+
+        for (Recuperable res : this.resource) {
+            if (res.getName().equals(resource.getName())&&(res.getQuantity()-resource.getQuantity())>=0) {
+                res.setQuantity(res.getQuantity() - resource.getQuantity());
+                
+               
+                return true;
+                
+            }
+        }
+
+        return false;
+        
+
     }
 
     public Recuperable[] getInventory() {
@@ -55,29 +90,19 @@ public class Inventory {
         inventoryUpdaterThread.start();
     }
 
-    public void stopInventoryUpdater() {
-        running = false; // Arrêter le thread proprement
-        if (inventoryUpdaterThread != null) {
-            inventoryUpdaterThread.interrupt();
-        }
-    }
+    
 
     private void updateInventoryAndCraft() {
-        System.out.println("Mise à jour de l'inventaire...");
-        for (Recuperable res : resource) {
-            System.out.println(res.getName() + ": " + res.getQuantity());
-        }
 
-        System.out.println("Mise à jour des crafts disponibles...");
         updateCrafts(); // Mettre à jour les crafts disponibles
     }
 
     private void updateCrafts() {
         for (Recette recette : RecipeManager.getAllRecipes()) {
             if (new Craft().canCraft(recette)) {
-                System.out.println("Craft possible : " + recette.getResultName());
+                //System.out.println("Craft possible : " + recette.getResultName());
             } else {
-                System.out.println("Craft non disponible : " + recette.getResultName());
+                //System.out.println("Craft non disponible : " + recette.getResultName());
             }
         }
     }
@@ -89,7 +114,9 @@ public class Inventory {
                 int requiredQuantity = recette.getIngredients().get(ingredientName);
 
                 boolean found = false;
+                
                 for (Recuperable item : resource) {
+                   //System.err.println(item.getName());
                     if (item.getName().equals(ingredientName) && item.getQuantity() >= requiredQuantity) {
                         found = true;
                         break;
@@ -105,7 +132,6 @@ public class Inventory {
 
         public boolean craft(Recette recette) {
             if (recette.isCrafting()) {
-                System.out.println("Le crafting de cette recette est déjà en cours. Veuillez patienter.");
                 return false; // Crafting en cours
             }
 
@@ -125,13 +151,12 @@ public class Inventory {
             }
 
             recette.startCrafting();
-            System.out.println("Craft lancé : " + recette.getResultName() + ". Temps estimé : " + recette.getCraftingTime() + " ms");
 
             new Thread(() -> {
                 try {
                     Thread.sleep(recette.getCraftingTime());
                     addInventory(recette.getResult().createCopy());
-                    System.out.println("Craft terminé : " + recette.getResultName());
+                    //System.out.println("Craft terminé : " + recette.getResultName());
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -139,5 +164,21 @@ public class Inventory {
 
             return true; // Craft lancé avec succès
         }
+    }
+
+    public void setQuantityMax(int maxCapacity) {
+        this.maxCapacity = maxCapacity;
+    }
+
+    public int getQuantityMax() {
+        return maxCapacity;
+    }
+
+    public int currentTotalQuantity() {
+        int total = 0;
+        for (Recuperable item : resource) {
+            total += item.getQuantity();
+        }
+        return total;
     }
 }

@@ -16,8 +16,8 @@ public abstract class Resource extends Recuperable{
         this.timeRegeneration=timeReg;
     }
 
-    public Resource(String name, int quantity){
-        super(name,quantity);
+    public Resource(String name, int quantity,int prix){
+        super(name,quantity,prix);
 
     }
     public boolean getTakeResource(){
